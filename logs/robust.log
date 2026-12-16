@@ -1,0 +1,24 @@
+Balanced 13.0 Robust guard 0.8099719166212623
+Balanced 13.0 Robust HealPQ 0.8471058167917693
+Balanced 15.0 Robust guard 0.9119902320270158
+Balanced 15.0 Robust HealPQ 0.9597155512356303
+Sparse 13.0 Robust guard 0.46340099842341576
+Sparse 13.0 Robust HealPQ 0.5530551675886811
+Sparse 15.0 Robust guard 0.46340099842341576
+Sparse 15.0 Robust HealPQ 0.5530551675886811
+Asymmetric 13.0 Robust guard 0.7707480804139792
+Asymmetric 13.0 Robust HealPQ 0.7979912467049957
+Asymmetric 15.0 Robust guard 0.8481640827745085
+Asymmetric 15.0 Robust HealPQ 0.9303802710367035
+Long outages 13.0 Robust guard 0.43139802673723326
+Long outages 13.0 Robust HealPQ 0.4484033515285488
+Long outages 15.0 Robust guard 0.43139802673723326
+Long outages 15.0 Robust HealPQ 0.4484033515285488
+Reverse bottleneck 13.0 Robust guard 0.5210007718565842
+Reverse bottleneck 13.0 Robust HealPQ 0.5816993053783894
+Reverse bottleneck 15.0 Robust guard 0.5450257620032525
+Reverse bottleneck 15.0 Robust HealPQ 0.6333990117894426
+Chatty 13.0 Robust guard infeasible in library
+Chatty 13.0 Robust HealPQ infeasible in library
+Chatty 15.0 Robust guard 0.9946135011905421
+Chatty 15.0 Robust HealPQ 0.9951621165849088
