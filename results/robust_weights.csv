@@ -1,0 +1,54 @@
+case,method,policy,weight,frame_cap
+Balanced,Robust guard,"slack(-1,-1)",0.10311574900973777,13.0
+Balanced,Robust guard,"slack(0,-1)",0.1339511411929115,13.0
+Balanced,Robust guard,"slack(32,4)",0.3808724671667399,13.0
+Balanced,Robust guard,"budget(8,1,12)",0.38206064263063066,13.0
+Balanced,Robust HealPQ,"Arrival -25%:DP(0.001,0.005)",0.18903358116778662,13.0
+Balanced,Robust HealPQ,"Delivery -15%:DP(0.015,0.12)",0.3667572901220032,13.0
+Balanced,Robust HealPQ,"Longer bad runs:DP(0.004,0.02)",0.36592674942346937,13.0
+Balanced,Robust HealPQ,"Longer bad runs:DP(0.015,0.12)",0.07828237928674071,13.0
+Balanced,Robust guard,"budget(0,1,4)",0.8507423474236672,15.0
+Balanced,Robust guard,"budget(4,1,4)",0.14925765257634716,15.0
+Balanced,Robust HealPQ,"Arrival -25%:DP(0.015,0)",0.2054711146096378,15.0
+Balanced,Robust HealPQ,"Delivery -15%:DP(0.015,0)",0.7945288853903623,15.0
+Sparse,Robust guard,"slack(-1,-1)",0.43582359423095846,13.0
+Sparse,Robust guard,"pressure(0,192)",0.564176405768075,13.0
+Sparse,Robust HealPQ,"Arrival -25%:DP(0.08,0.02)",0.4883135668343584,13.0
+Sparse,Robust HealPQ,Delivery -15%:priced3,0.45857135402535054,13.0
+Sparse,Robust HealPQ,Delivery -15%:priced4,0.0531150791402911,13.0
+Sparse,Robust guard,"slack(-1,-1)",0.43582359423095846,15.0
+Sparse,Robust guard,"pressure(0,192)",0.564176405768075,15.0
+Sparse,Robust HealPQ,"Arrival -25%:DP(0.08,0.02)",0.4883135668343584,15.0
+Sparse,Robust HealPQ,Delivery -15%:priced3,0.45857135402535054,15.0
+Sparse,Robust HealPQ,Delivery -15%:priced4,0.0531150791402911,15.0
+Asymmetric,Robust guard,"slack(-1,-1)",0.19187556274063017,13.0
+Asymmetric,Robust guard,"slack(12,4)",0.0036932184404237407,13.0
+Asymmetric,Robust guard,"slack(18,4)",0.8044312188190087,13.0
+Asymmetric,Robust HealPQ,"Delivery -15%:DP(0.004,0.02)",0.6779798912750904,13.0
+Asymmetric,Robust HealPQ,Delivery -15%:priced0,0.1849024594804153,13.0
+Asymmetric,Robust HealPQ,Delivery -15%:priced2,0.13711764924449432,13.0
+Asymmetric,Robust guard,"slack(0,-1)",0.10428957447040173,15.0
+Asymmetric,Robust guard,"slack(12,4)",0.8957104255311436,15.0
+Asymmetric,Robust HealPQ,"Nominal:DP(0.04,0)",0.06388295370326301,15.0
+Asymmetric,Robust HealPQ,"Arrival -25%:DP(0.04,0)",0.9361170462967369,15.0
+Long outages,Robust guard,"slack(2,-1)",0.19219301886363885,13.0
+Long outages,Robust guard,"slack(32,-1)",0.8078069811363637,13.0
+Long outages,Robust HealPQ,"Nominal:DP(0.04,0)",0.7690300860256334,13.0
+Long outages,Robust HealPQ,"Arrival -25%:DP(0.04,0.06)",0.2309699139743668,13.0
+Long outages,Robust guard,"slack(2,-1)",0.19219301886363885,15.0
+Long outages,Robust guard,"slack(32,-1)",0.8078069811363637,15.0
+Long outages,Robust HealPQ,"Nominal:DP(0.04,0)",0.7690300860256334,15.0
+Long outages,Robust HealPQ,"Arrival -25%:DP(0.04,0.06)",0.2309699139743668,15.0
+Reverse bottleneck,Robust guard,"slack(-1,-1)",0.37125309611871427,13.0
+Reverse bottleneck,Robust guard,"slack(32,2)",0.6287469038812609,13.0
+Reverse bottleneck,Robust HealPQ,"Arrival -25%:DP(0,0.02)",0.40142582311359754,13.0
+Reverse bottleneck,Robust HealPQ,Delivery -15%:priced0,0.5985741768864025,13.0
+Reverse bottleneck,Robust guard,"slack(-1,-1)",0.25095352273296484,15.0
+Reverse bottleneck,Robust guard,"slack(12,0)",0.3214880467397957,15.0
+Reverse bottleneck,Robust guard,"budget(8,1,12)",0.42755843052715825,15.0
+Reverse bottleneck,Robust HealPQ,"Nominal:DP(0.015,0.005)",0.3728181548498854,15.0
+Reverse bottleneck,Robust HealPQ,"Longer bad runs:DP(0.08,0.02)",0.6271818451501145,15.0
+Chatty,Robust guard,"slack(32,12)",0.6961193534368983,15.0
+Chatty,Robust guard,"budget(12,2,12)",0.3038806465612183,15.0
+Chatty,Robust HealPQ,Nominal:priced0,0.8069356478946792,15.0
+Chatty,Robust HealPQ,Nominal:priced2,0.19306435210532077,15.0
