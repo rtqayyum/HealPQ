@@ -1,0 +1,252 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,array,url,cite}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb{E}}
+\graphicspath{{figures/}}
+\begin{document}
+\title{HealPQ: Certified Deadline--Resource Trade-offs for Directional Post-Quantum Key Refresh over Intermittent Messaging Links}
+\author{Anonymous~Authors% replace with approved author list before submission
+\thanks{Research manuscript for author review. This study evaluates a scheduling model and an authenticated ML-KEM loopback harness, not a production ratchet security proof.}}
+\markboth{HealPQ --- Research manuscript}{HealPQ --- Directional post-quantum key refresh}
+\maketitle
+\begin{abstract}
+Sparse post-quantum key refresh can stall when application traffic is intermittent, particularly when the next cryptographic flight needs traffic in the opposite direction. Standalone transmissions reduce this delay but consume scarce resources. We formulate directional key refresh as a finite-horizon constrained Markov decision process over acknowledged progress, remaining credits and an observed burst-loss state. HealPQ combines a dynamic-programming pricing oracle with an episode-level policy mixture to certify the maximum deadline-completion probability under a hard attempt limit and two expected-expenditure ceilings. An independently implemented occupation-measure linear program corroborates six matched-resource optima within $5.5\times10^{-8}$. Against a tuned library of 76--87 guarded policies per scenario, gains range from 0.002 to 5.799 percentage points; the largest gains occur in sparse traffic and a reverse-direction delivery bottleneck. Across six synthetic scenarios, 240,000 paired channel/traffic histories corroborate the exact calculations. Frozen-policy stress reveals that a carrier-arrival reduction can reverse the nominal advantage. A library-restricted max--min hedge improves worst-case completion by up to 8.97 percentage points at common expected ceilings across four specified environments. We execute 384 authenticated UDP loopback replays using OpenSSL ML-KEM-768, including data and acknowledgment erasures; all 339 completed exchanges agree on the fresh secret and decrypt 678 bidirectional application probes. These results establish conditional scheduling and transport properties, not post-compromise security of Signal SPQR or iMessage PQ3. Full-ratchet integration, independent traces and a compositional active-adversary analysis remain necessary for that stronger claim.
+\end{abstract}
+\begin{IEEEkeywords}
+Post-quantum cryptography, sparse key agreement, deadline scheduling, intermittent communication, constrained Markov decision process, ML-KEM.
+\end{IEEEkeywords}
+\section{Introduction}
+\IEEEPARstart{P}{ost-quantum} secure messaging must repeatedly introduce fresh cryptographic entropy, rather than rely solely on an initial quantum-resistant handshake. Forward secrecy protects earlier messages after a later compromise; post-compromise security (PCS) concerns recovery of future confidentiality following compromise and an appropriate subsequent exchange. The Double Ratchet and sparse continuous key agreement (SCKA) distinguish producing a shared secret from safely advancing an application ratchet \cite{alwen,auerbach2025,double}. A fresh secret alone does not establish PCS: authentication, compromise timing, erasure, epoch handling and the adversary model matter.
+
+The bandwidth challenge is substantial. FIPS 203 specifies an ML-KEM-768 encapsulation key of 1,184 bytes and ciphertext of 1,088 bytes \cite{nist203}. Signal's ML-KEM Braid reduces idle opportunities using incremental encapsulation and partly parallel flights \cite{braid,signalblog}; iMessage PQ3 incorporates ongoing post-quantum rekeying \cite{pq3,basin}. Auerbach \emph{et al.} already analyze bandwidth-constrained messaging and opportunistic sending \cite{auerbach2025}. We therefore do not claim that fragmentation, piggybacking or opportunistic sending is new.
+
+Consider two intermittently connected endpoints. An externally authorized trigger starts a refresh. The first flight needs $A\rightarrow B$ carrier opportunities; the next needs $B\rightarrow A$. An abundance of forward traffic does not deliver reverse ciphertext. Waiting for an application message is inexpensive in standalone transmissions, but when the relevant direction is quiet, it may leave the deadline unmet. A scheduler can spend a bounded standalone credit on the next ready fragment. Greedy spending risks consuming credits during poor conditions. A fixed guard may be competitive but cannot directly certify how much improvement remains at its realized expenditure.
+
+\textbf{Research question.} Given an authorized refresh, a finite deadline, direction-dependent traffic and a burst-loss link, how much can causal scheduling improve confirmed key refresh \emph{without increasing expected standalone attempts or incremental data-frame expenditure}? When is the benefit too small to justify greater complexity, and what if the estimated traffic model is wrong?
+
+The contributions are (i) a direction-aware scheduling model with phase precedence, authenticated progress feedback, charged failed attempts and early termination when timely completion is impossible; (ii) a constrained optimization and residual-regret certificate, verified with a separate occupation-measure LP; (iii) a finite-environment hedge with explicit resource constraints and infeasibility reporting; and (iv) six synthetic scenario studies, 240,000 paired histories, ten quantitative figures, sensitivity sweeps and executable ML-KEM UDP loopback validation with application decryption probes. The dynamic-programming and constrained-MDP machinery is established theory \cite{altman}; our contribution is the formulation, resource-matched diagnostic and empirical characterization for this refresh transport. We do not claim a new cryptographic primitive or PCS protocol.
+\section{Related Work and Scope}
+The modular analysis of the Double Ratchet clarifies the security requirements for a continuous key agreement component \cite{alwen}. SCKA accounts for messages that cannot carry enough material to output a fresh secret. ML-KEM Braid splits encapsulation key and ciphertext into components allowing partially parallel transfer and erasure coding \cite{braid}. Signal's SPQR implements this alongside a symmetric ratchet and Reed--Solomon encoder \cite{spqr}. Signal's development account discusses formal verification and bandwidth costs \cite{signalblog}. Apple's PQ3 has a distinct architecture and published formal analysis \cite{pq3,basin}. Auerbach \emph{et al.} compare bandwidth-constrained messaging and develop opportunistic sending \cite{auerbach2025}; their study is the closest conceptual comparison. These protocols are state-of-the-art context, not interchangeable measured baselines.
+
+Two-state burst-loss models originate with Gilbert and Elliott \cite{gilbert,elliott}. Constrained MDPs naturally describe resource-limited causal decisions \cite{altman}. Our distinction from a one-dimensional fragment-delivery counter is the change in useful carrier direction as the exchange advances. Our distinction from a cap-only experiment is explicit comparison at actual expected credit and frame expenditure. Table~\ref{tab:sota} separates literature positioning from executed comparisons.
+\begin{table*}[!t]\centering\small
+\caption{Related protocols and evaluated schedulers. Protocol comparisons are qualitative; neither SPQR nor PQ3 was executed.}\label{tab:sota}
+\begin{tabular}{@{}p{1.18in}p{2.13in}p{2.03in}p{1.24in}@{}}\toprule
+Approach & Mechanism & Timing/resource question & Evidence here\\\midrule
+Signal Braid/SPQR \cite{braid,spqr}& Incremental KEM, concurrent partial flights, erasure coding, epoch-aware ratchet & Efficient SCKA using carriers and protocol-specific security & Literature only\\
+iMessage PQ3 \cite{pq3,basin}& Authenticated initialization and hybrid ratcheting; formal analysis & Protocol-defined rekeying and recovery & Literature only\\
+Auerbach et al. \cite{auerbach2025}& SCKA and opportunistic sending at bandwidth limits & Security across communication patterns & Closest conceptual work\\
+Wait/greedy/fixed guard& Common three-flight model; elementary rules & Hard-credit limits & Exact; wait/greedy MC\\
+Tuned guard& Slack, credit and directional pressure library & Optimized resource-matched comparator & Exact, MC, replay\\
+HealPQ& Same transport, causal information & Optimality gap and stress hedge & Exact, MC, replay\\\bottomrule
+\end{tabular}\end{table*}
+\section{System Model and Objective}
+\subsection{Transaction and feedback}
+A single triggered refresh uses conventional ML-KEM-768. Endpoint $A$ generates a fresh encapsulation/decapsulation key pair and sends the encapsulation key; $B$ reconstructs it and encapsulates; $A$ reconstructs the ciphertext, decapsulates, and sends a transcript-bound confirmation validated by $B$. The scheduler observes authenticated progress feedback, including the final confirmation ACK. With 256-byte padded fragments, the flight lengths are
+\begin{align}
+(n_1,n_2,n_3)&=(\lceil1184/256\rceil,\lceil1088/256\rceil,\lceil32/256\rceil)\nonumber\\
+&=(5,5,1).
+\end{align}
+The $N=11$ required acknowledged exchanges are ordered. Let $x$ denote acknowledged progress. Direction $d(x)$ is forward for $0\le x<5$, reverse for $5\le x<10$ and forward for $x=10$. Only the next ready fragment is eligible. This serial dependency is simpler than Braid; results cannot be attributed to Braid.
+
+Each slot permits at most one attempted data/feedback exchange. The observed link state $z\in\{G,D\}$ precedes revelation of a carrier in the required direction with enough room for the extension. If a carrier is present it is used; otherwise the scheduler sends one standalone frame or waits. A successful exchange means accepted data and authenticated feedback arrive within one slot. A loss advances no acknowledged progress. The harness allows data acceptance with lost ACK and uses idempotent retransmissions.
+\begin{equation}M=\begin{pmatrix}1-\alpha&\alpha\\\beta&1-\beta\end{pmatrix},\qquad \pi=\frac{(\beta,\alpha)}{\alpha+\beta}.
+\end{equation}
+Here $M$ is the state transition matrix and $\pi$ the stationary initial distribution. Let $a_{zd}$ denote eligible-carrier probability and $q_{zd}$ data-plus-feedback success probability. Conditional on $(z,d)$, arrival and success are independent; transition is independent of both. Success probability is equal for standalone and piggyback. Model parameters and state are known to nominal policies. A slot is an abstract opportunity, not a measured duration. A logical common scheduler or equivalent synchronized progress, link-state and credit ledger is assumed; the cost of maintaining that ledger is not evaluated.
+\subsection{Accounting and objective}
+The state before carrier observation is $s=(h,b,x,z)$: remaining slots, credits, acknowledged progress and current link state. Initialize $(h,b,x)=(H,B,0)$, $z\sim\pi$. Each standalone attempt consumes one credit regardless of delivery. Denote standalone attempts by $A$ and all data-frame attempts (including piggyback) by $F$. The fixed payload implies $256F$ padded bytes; the 16-byte header and 32-byte HMAC used in the harness imply $304F$ incremental data-frame UDP bytes. Allowing a 48-byte authenticated ACK per attempt gives a conservative $352F$ reservation. Actual ACK bytes are measured separately in replay. Ordinary application data, UDP/IP/MAC headers, connection setup, energy and coordinator traffic are excluded.
+
+Let $Y=\mathbf 1\{x=N\text{ by }H\}$ and $\tau$ denote completion time, censored at $H$ on misses. For policy $p$, write $(P_p,A_p,F_p,T_p)=(\E_p[Y],\E_p[A],\E_p[F],\E_p[\tau])$. The problem is
+\begin{align}
+\max_{p\in\mathcal P}\quad &P_p\label{eq:main}\\
+\text{s.t.}\quad &A_p\le \bar A,\quad F_p\le \bar F,\quad A\le B\text{ on every path}.\nonumber
+\end{align}
+The class $\mathcal P$ uses all eligible carriers when timely completion remains possible and chooses standalone or wait on no-carrier slots. Randomization is allowed. Expected constraints are not per-session hard bounds; $B$ is. $T_p$ is secondary and not optimized directly. A deadline miss is not a cryptographic compromise probability.
+\begin{lemma}[Safe stopping]
+If $N-x>h$, stopping weakly dominates further attempts for the deadline objective and both resource constraints.
+\end{lemma}
+\begin{IEEEproof}
+Even $h$ successful exchanges cannot complete $N-x>h$ fragments. Future success probability is zero; stopping incurs no additional cost. This statement concerns the deadline objective, not eventual out-of-window recovery.
+\end{IEEEproof}
+All policies use this rule and terminate after completion. It prevents a baseline from wasting resources after timely completion becomes impossible.
+\section{Optimization and Certificates}
+\subsection{Lagrangian pricing}
+For nonnegative prices $\lambda,\mu$, maximize $P-\lambda A-\mu F$. Let $V(h,b,x,z)$ be the optimal remaining priced value. For each state write $\mathcal M f=\sum_{z'}M_{zz'}f(z')$, $q=q_{z,d(x)}$, $a=a_{z,d(x)}$. The idle, piggyback and standalone action values are
+\begin{align}
+I&=\mathcal M V(h-1,b,x,\cdot),\\
+G&=-\mu+\mathcal M\{qV(h-1,b,x+1,\cdot)\nonumber\\&\hspace{16mm}+(1-q)V(h-1,b,x,\cdot)\},\\
+S&=-\lambda-\mu+\mathcal M\{qV(h-1,b-1,x+1,\cdot)\nonumber\\&\hspace{16mm}+(1-q)V(h-1,b-1,x,\cdot)\}.
+\end{align}
+For $b=0$ omit $S$. The recurrence is
+\begin{equation}V(h,b,x,z)=aG+(1-a)\max\{I,S\}.\label{eq:bellman}\end{equation}
+Set $V(h,b,N,z)=1$ and $V(h,b,x,z)=0$ if $x<N$ and $h=0$ or $N-x>h$. Send standalone on a no-carrier slot iff $b>0$ and $S>I$; ties wait. The implementation propagates the four metrics of the selected table alongside its decision.
+\begin{theorem}[Pricing optimality and hard budget]
+Under the stated Markov and feedback assumptions, (\ref{eq:bellman}) attains the maximum priced value over $\mathcal P$. Every trajectory satisfies $A\le B$.
+\end{theorem}
+\begin{IEEEproof}
+Induct on $h$. Boundary values follow from completion, expiry and safe stopping. At a nonterminal state, conditional on the carrier observation, the available actions are forced piggyback or wait/standalone (standalone only for $b>0$). The Markov transition and induction hypothesis give the best continuation value for each action. The maximum then expectation is (\ref{eq:bellman}); randomization cannot improve this scalar maximum. Only a standalone action decrements $b$, and only when positive; $A=B-b\le B$. Average initial value over $\pi$.
+\end{IEEEproof}
+Time and full-table memory are $O(HBN)$, and online action selection is a lookup. At $H=32,B=12,N=11$, a dense action table has $2(33)(13)(12)=10{,}296$ one-byte entries. Offline optimization is not included in the abstract slot duration.
+\subsection{Master problem and regret bound}
+For deterministic Markov tables $p_i$, select one table at episode start with probability $w_i$ and execute it throughout. A finite master LP is
+\begin{align}
+L=\max_{w\ge0}\;&\sum_i w_iP_i\\
+\sum_iw_i A_i&\le\bar A,\quad \sum_iw_i F_i\le\bar F,\quad \sum_iw_i=1.
+\end{align}
+An extreme solution uses at most three positive weights (one equality and two resource inequalities). Every selected table respects $B$, so the mixture does too. Given the nonnegative dual prices from the master, use (\ref{eq:bellman}) to find a maximizing table, with priced optimum $v^*(\lambda,\mu)$. A feasible mixture is a lower bound $L$; the upper bound is
+\begin{equation}U=v^*(\lambda,\mu)+\lambda\bar A+\mu\bar F.\label{eq:upper}\end{equation}
+Add the priced table until the gap $U-L$ is sufficiently small. All certificates here use floating-point computation, not interval arithmetic.
+\begin{theorem}[Completeness and residual scheduling gain]
+If (\ref{eq:main}) is feasible, its value equals the master optimum over all deterministic Markov tables. Any feasible finite-library mixture and nonnegative prices give $L\le P^*\le U$. For a baseline $g$ at its own expenditure ceilings, $U-P_g$ bounds the remaining scheduling gain.
+\end{theorem}
+\begin{IEEEproof}
+For any causal randomized policy, condition the distribution of its no-carrier action on each reachable state. The resulting randomized Markov policy preserves state--action flow by induction because future transition and carrier draws depend only on state and action. Pre-sample a deterministic no-carrier action independently at every state according to that conditional distribution. Since $h$ decreases, no state is revisited, and the mixture over pre-sampled tables reproduces the flow. The performance vectors are the convex hull of a finite set; optimizing them is the master LP. Feasibility gives the lower bound. For any feasible policy, $P_p=(P_p-\lambda A_p-\mu F_p)+\lambda A_p+\mu F_p\le U$. Strong LP duality yields equality at optimal prices. Subtract $P_g$ for the final statement.
+\end{IEEEproof}
+The certificate is a practical diagnostic: if the residual gain is small, the simpler policy may be adequate under the assumptions. The theorem is not a security reduction or a universal real-network guarantee.
+\subsection{Independent occupation formulation}
+For reachable nonterminal state $s$ and binary no-carrier action $u$, let $m(s,u)$ be expected occupancy. Let $K(s'\mid s,u)$ mix forced piggyback and the no-carrier action, $r(s,u)$ be immediate completion probability, $c_A=(1-a)u$, and $c_F=a+(1-a)u$. With initial mass $\rho$:
+\begin{align}
+\max_{m\ge0}\;&\sum_{s,u}m(s,u)r(s,u)\\
+\sum_u m(s,u)&-\sum_{s',u'}m(s',u')K(s\mid s',u')=\rho(s),\\
+\sum m(s,u)c_A&\le\bar A,\qquad\sum m(s,u)c_F\le\bar F.
+\end{align}
+Terminal states are omitted from flow variables. This independent implementation generates reachable states and sparse flow constraints without the pricing recursion. We solve it separately for the six primary matched optima.
+\subsection{Finite-environment hedge}
+For declared environments $j$, maximize $v$ over an episode-start mixture with $\sum_i w_iP_{ij}\ge v$, $\sum_iw_i A_{ij}\le\bar A$, $\sum_iw_i F_{ij}\le\bar F$ for every $j$, and the simplex constraints. The chosen table cannot know the realized environment; it only observes the same state. This LP is optimal over the specified finite library, not a globally optimal robust MDP. The library expands the guarded tables with pricing tables trained in the hypothetical environments. Infeasibility is reported as library infeasibility, not global infeasibility.
+\section{Experimental Design}
+\begin{table*}[!t]\centering\small
+\caption{Authored nominal scenarios. Probability pairs are (forward, reverse). All use $H=32$, $B=12$, $N=11$ and stationary initial state. These are not fitted network traces.}\label{tab:cases}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Scenario & $a_G$ & $a_D$ & $q_G$ & $q_D$ & $\alpha$ & $\beta$\\\midrule
+Balanced & (.38,.38)&(.16,.16)&(.96,.96)&(.40,.40)&.12&.35\\
+Sparse & (.13,.13)&(.05,.05)&(.96,.96)&(.40,.40)&.12&.35\\
+Asymmetric & (.65,.08)&(.28,.03)&(.96,.93)&(.40,.30)&.12&.35\\
+Long outages & (.37,.37)&(.08,.08)&(.96,.96)&(.10,.10)&.10&.10\\
+Reverse bottleneck & (.48,.24)&(.17,.09)&(.98,.71)&(.45,.14)&.14&.30\\
+Chatty & (.73,.73)&(.40,.40)&(.96,.96)&(.40,.40)&.12&.35\\\bottomrule
+\end{tabular}\end{table*}
+\subsection{Scenarios and comparators}
+Table~\ref{tab:cases} isolates carrier scarcity, directional imbalance, persistent outages and a reverse delivery bottleneck. Inputs and seeds are archived. This is exploratory development evidence, not a preregistered or externally blinded confirmatory study. Ceilings are authored to examine multiple feasible regimes; the broader frontier avoids inferring population effects from a single favorable cap.
+
+\emph{Wait} never uses standalone frames. \emph{Greedy} sends whenever no carrier is available and a credit remains. \emph{Guard fixed} sends on a good link if $h-(N-x)\le8$ and on a poor link if $h-(N-x)\le2$. \emph{HealPQ cap} maximizes $P$ with only hard cap $B$ ($\lambda=\mu=0$). These cap-only policies can spend different expected resources.
+
+The primary comparator, \emph{Guard tuned}, is the best episode-level mixture over the following deduplicated library under common ceilings $\bar A=6$, $\bar F=13$:
+\begin{itemize}
+\item slack thresholds $(g,d)$ with $g,d\in\{-1,0,2,4,6,8,12,18,32\}$, $d\le g$;
+\item budget-aware slack: $h-(N-x)\le g+\gamma b$ on good links and $\le g+\gamma b-\delta$ on poor links, with $g\in\{-4,0,4,8,12\}$, $\gamma\in\{1,2,3\}$, $\delta\in\{4,12\}$;
+\item forecast pressure: estimate directional free service $\hat f_d=h^{-1}\sum_{t=0}^{h-1}(e_z^\top M^t)(a_{\cdot d}q_{\cdot d})$. Send if $\sum_{i=x}^{N-1}1/\max(\hat f_{d(i)},10^{-12})-h$ exceeds a state-dependent margin. Good margins are $0,8,24,48,96,192$ and poor margins $24,96,192,384$, no smaller than the good margin.
+\end{itemize}
+Both methods observe the same state, receive the same parameters, and use safe stopping. The 76--87 unique tables per case include wait and greedy. This is a constructed strong scheduling baseline, not a reproduction of a deployed ratchet. \emph{HealPQ matched} uses the guard's actual expected $A_g,F_g$ as ceilings (with $10^{-10}$ numerical slack). \emph{HealPQ common} uses the original $6,13$ ceilings. Lower expenditure is permitted. Miss probability $1-P$ is the outcome and cannot also be held equal when measuring an improvement in $P$.
+
+To test direction pooling, average the two direction-specific $a,q$ values in each link state; train priced policies at 36 price combinations ($\lambda\in\{0,.001,.003,.01,.03,.06,.1,.2,.4\}$; $\mu\in\{0,.005,.02,.08\}$); then evaluate in the true model and optimize their mixture at the guard's realized ceilings. This finite pooled library is not the globally optimal partially informed policy. It benefits from true metrics for mixture tuning. Even in symmetric cases it can differ from the optimum because its grid is finite.
+\subsection{Numerical checks and simulation}
+Exact evaluation uses backward recursion for all tables, SciPy HiGHS for LPs and Numba for recursion. Column generation stops at numerical gap $10^{-7}$ or a duplicate maximizing table; all primary and frontier gaps are below tolerance. Each nominal case uses 40,000 shared uniform random histories (base seed 20261216 plus case index), independent across cases and reused across policies within a case. Separate uniforms represent both directional carrier opportunities and successes, transition, initial state and mixture selection. Six methods produce 1,440,000 policy-episode outcomes on 240,000 distinct synthetic histories; they are not 1,440,000 independent traces. Full per-episode vectors, including misses, are retained. The paired interval for gain uses the binary difference and $1.96s/\sqrt{40000}$, a descriptive Monte Carlo uncertainty interval only. Exact model probabilities have no sampling error. The separate forward evaluator checks 24 policy mixtures; the occupation LP checks six primary optima. Four analytic boundary tests include certain delivery with exactly sufficient credits, insufficient credits, impossible horizon and universal carriers with zero credits.
+\subsection{Sensitivity and model shift}
+We vary hard budget over $\{0,2,4,6,8,10,12,16\}$ and deadline over $\{16,20,24,28,32,40,48\}$. Cap-only optimization is rerun; fixed guard and greedy are retained. We compute 42 constrained frontier points ($\bar A=0,2,4,6,8,10,12$; $\bar F=13$). A carrier-skew sweep preserves arithmetic mean arrival within each link state and sets the directional ratio to $1,1.5,2,3,5,8,12$. Three perturbations evaluate frozen nominal tables: reduce all $a$ by 25\%, all $q$ by 15\%, or $\beta$ by 45\%. No retuning is done for the frozen-policy test. These are constructed stress environments, not held-out measured traces.
+
+The hedge uses the nominal and three shifted environments. Expected ceilings are $\bar A=6$ and $\bar F=13$ or $15$ in every environment. The relaxed budget was included after encountering infeasibility at 13; both results are retained. Robust guard uses the nominal guard library. Robust HealPQ augments it with common-budget priced columns from each environment plus the pricing grid $\lambda\in\{0,.001,.004,.015,.04,.08,.15,.3\}$, $\mu\in\{0,.005,.02,.06,.12\}$. All tables are deduplicated and evaluated in each environment. Resource fairness is at shared worst-case ceilings, not equality of realized expenditure in every environment.
+\section{Results}
+\begin{figure*}[!t]\centering\includegraphics[width=.94\textwidth]{fig01}\caption{Exact deadline success at identical hard cap $B=12$. Greedy, fixed guard and HealPQ can spend different expected resources; this is not the primary fairness comparison.}\label{fig:cap}\end{figure*}
+\begin{figure*}[!t]\centering\includegraphics[width=.94\textwidth]{fig02}\caption{Improvement over tuned guard at its realized expenditure ceilings. Bars show exact differences; dots and intervals show paired MC differences and descriptive 95\% intervals. Near-zero gains are retained.}\label{fig:gain}\end{figure*}
+\begin{table*}[!t]\centering\small
+\caption{Primary matched-resource results. $P$ in percent; gain in percentage points (pp). $A,F$ are expected attempts; numbers are rounded.}\label{tab:matched}
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+&\multicolumn{2}{c}{$100P$}&Gain&\multicolumn{2}{c}{$A$}&\multicolumn{2}{c}{$F$}&\multicolumn{2}{c}{Censored slots}\\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Case & Guard & HealPQ & pp & Guard & HealPQ & Guard & HealPQ & Guard & HealPQ\\\midrule
+Balanced &99.7912&99.9194&.1282&6.000&6.000&11.947&11.947&18.54&18.52\\
+Sparse &65.4228&71.2215&5.7986&6.000&6.000&8.740&8.740&27.57&27.66\\
+Asymmetric &99.7006&99.8429&.1422&6.000&6.000&12.184&12.183&18.52&19.06\\
+Long outages &72.4021&72.6617&.2596&6.000&6.000&10.447&10.447&22.40&22.50\\
+Reverse bottleneck &83.4183&87.7797&4.3614&6.000&6.000&13.000&13.000&24.53&23.94\\
+Chatty &99.9909&99.9924&.0015&3.909&3.631&13.000&13.000&14.18&14.61\\\bottomrule
+\end{tabular}\end{table*}
+\subsection{Cap-only versus actual expenditure}
+Fig.~\ref{fig:cap} shows large cap-only differences in some settings. Sparse deadline success is 82.13\% for greedy and 99.30\% for cap-optimized HealPQ. However, greedy consumes 11.060 attempts and the cap optimum 9.882 on average; fixed guard uses 8.685. In long outages, greedy spends 10.707 attempts for 53.43\% success, whereas the cap optimum spends 7.777 for 74.42\%. These outcomes do not isolate the benefit under joint resource alignment. In chatty traffic even wait attains 98.38\%, leaving little remaining opportunity.
+
+Table~\ref{tab:matched} and Fig.~\ref{fig:gain} are the central comparison. Sparse deadline success improves from 65.42\% to 71.22\% (5.799 pp; 16.77\% relative reduction in misses), at the same 6 standalone and 8.740 total attempts in expectation. Reverse bottleneck improves from 83.42\% to 87.78\% (4.361 pp; 26.30\% relative miss reduction). Balanced, asymmetric, long-outage and chatty gains are only .128, .142, .260 and .002 pp, respectively. A capable guard is nearly optimal in these regimes. The outcome contradicts a general claim of large gains. Censored time may also be higher: sparse HealPQ takes 27.66 slots versus 27.57 for guard despite higher terminal success. Maximizing deadline probability does not guarantee uniformly earlier completion.
+\begin{figure*}[!t]\centering\includegraphics[width=.94\textwidth]{fig03}\caption{Resource alignment. The same nominal limits of six standalone attempts and 13 frames tune the guard; HealPQ uses the guard's realized mean expenditures as ceilings. Dashed lines show the original common limits.}\label{fig:cost}\end{figure*}
+\begin{figure*}[!t]\centering\includegraphics[width=.94\textwidth]{fig04}\caption{Constrained frontier with $\bar F=13$ and $\bar A$ varying from 0 to 12. Both mixtures are solved anew. The optimizer cannot lose under a feasible common model and ceilings; the magnitude of the difference is the empirical question.}\label{fig:frontier}\end{figure*}
+\subsection{Resource and solver checks}
+Fig.~\ref{fig:cost} demonstrates expected-cost alignment. Chatty spends fewer standalone attempts with the same frame ceiling; all other cases use essentially the same standalone mean. The largest primary and frontier numerical upper--lower gaps are $8.69\times10^{-8}$. The separate occupation LP has 5,566 reachable nonterminal states and 10,802 state--action variables per nominal case. The largest absolute difference from column generation is $5.50\times10^{-8}$. Forward evaluation of 24 mixtures differs by at most $9.60\times10^{-14}$ over the four metrics. All four boundary tests pass. These are within-study cross-implementation checks, not independent external replication.
+
+Paired MC gain for sparse is 6.008 pp (95\% descriptive interval 5.382--6.633 pp) and for reverse bottleneck 4.483 pp (4.106--4.859 pp). In chatty traffic the simulated gain is $-0.0025$ pp ($-0.0110$ to $0.0060$ pp), too imprecise to resolve the exact $0.0015$ pp. The maximum absolute standardized success discrepancy among 36 method--case cells is 2.653. This is not a simultaneous confidence guarantee or a deployment interval.
+\subsection{Frontier and sensitivity}
+Fig.~\ref{fig:frontier} traces the expected-attempt/confirmation trade-off. Sparse traffic has substantial room for optimization at limited resources; chatty traffic has little. Under the common (not guard-realized) ceilings, sparse success is 71.86\% and long-outage success 72.99\%. Additional permitted frames partly explain the differences from Table~\ref{tab:matched}. The full frontier, not a favorable cap, should inform an operating point.
+\begin{figure*}[!t]\centering\includegraphics[width=.94\textwidth]{fig05}\caption{Hard-credit sensitivity in the two cases with the largest matched gains. All policies use safe stopping; expected expenditure is not matched in this sweep. The other cases are archived.}\label{fig:budget}\end{figure*}
+\begin{figure*}[!t]\centering\includegraphics[width=.94\textwidth]{fig06}\caption{Deadline sensitivity for sparse and reverse-bottleneck traffic. Slots are abstract opportunities, not wall-clock latency.}\label{fig:deadline}\end{figure*}
+\begin{figure*}[!t]\centering\includegraphics[width=.94\textwidth]{fig07}\caption{Directional information and carrier skew. Left: improvement over the direction-pooled finite priced library at matched ceilings. Right: gain over tuned guard as the forward/reverse carrier ratio grows at fixed arithmetic mean. Asymmetry alone is not sufficient for a large gain.}\label{fig:direction}\end{figure*}
+\begin{figure*}[!t]\centering\includegraphics[width=.94\textwidth]{fig08}\caption{Unconditional cumulative confirmation probability on shared synthetic histories. Misses remain in the denominator. Greater terminal success need not imply uniformly lower latency.}\label{fig:cdf}\end{figure*}
+Figs.~\ref{fig:budget}--\ref{fig:deadline} vary the hard credit budget and horizon. All six cases are archived. Increasing time or credits enlarges the feasible class for deadline maximization without expected-cost constraints. Greedy and fixed guard need not achieve the optimum. The curves identify where longer time or more credits can substitute for optimization.
+
+The reverse bottleneck has a 1.637 pp gain over the direction-pooled library and the asymmetric case .460 pp (Fig.~\ref{fig:direction}). This is not an isolated causal effect of direction knowledge because the pooled library has a finite grid; even symmetric cases can differ. At fixed arithmetic mean, carrier skew reduces the guard residual from .128 to .028 pp as the ratio increases from 1 to 12. With these inputs the tuned guard already covers much of the feasible improvement. Directionality is important to model, but not a guarantee of large gains. Fig.~\ref{fig:cdf} shows the unconditional cumulative completion probability. A policy maximizing terminal success may delay earlier completions. Future work should optimize cumulative exposure over time, not just terminal success.
+\subsection{Frozen-policy stress and hedging}
+\begin{figure*}[!t]\centering\includegraphics[width=.96\textwidth]{fig09}\caption{Misspecification stress. Left: frozen nominal-policy gain (pp); negative cells show reversals. Right: finite-library hedge over four environments, with expected ceilings $A\le6,F\le15$ in each. Both libraries are infeasible for Chatty at $F\le13$.}\label{fig:robust}\end{figure*}
+A 25\% carrier-arrival reduction reverses the nominal advantage: sparse HealPQ reaches 59.79\% versus guard 64.65\%, and reverse bottleneck 77.35\% versus 80.60\%. Expected resources can exceed nominal limits: maximum mean standalone/total attempts across perturbed cases are 7.361/15.344 for guard and 7.552/15.404 for HealPQ. These are not resource-matched comparisons in the shifted environments. They expose sensitivity; the hard cap remains respected.
+\begin{table}[!t]\centering\small
+\caption{Worst-case completion (\%) over four declared environments, with $\bar A=6$ in each. ``--'' denotes infeasibility in the tested library.}\label{tab:robust}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ &\multicolumn{2}{c}{$\bar F=13$}&\multicolumn{2}{c}{$\bar F=15$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Case &Guard&HealPQ&Guard&HealPQ\\\midrule
+Balanced&81.00&84.71&91.20&95.97\\
+Sparse&46.34&55.31&46.34&55.31\\
+Asymmetric&77.07&79.80&84.82&93.04\\
+Long outages&43.14&44.84&43.14&44.84\\
+Reverse bottleneck&52.10&58.17&54.50&63.34\\
+Chatty&--&--&99.46&99.52\\\bottomrule
+\end{tabular}\end{table}
+Table~\ref{tab:robust} and Fig.~\ref{fig:robust} report the hedge. At the 13-frame ceiling, worst-case sparse success rises from 46.34\% to 55.31\% (8.965 pp), reverse bottleneck from 52.10\% to 58.17\% (6.070 pp). Chatty is infeasible in both tested libraries under 13 frames, not necessarily infeasible for all policies. At 15 frames, reverse gain is 8.837 pp, asymmetric gain 8.222 pp and chatty gain .055 pp. The augmented library has 231--329 unique policies across cases versus 76--87 guard policies. These gains are relative to tested libraries at shared ceilings, not global robust optimality or equal realized expenditure in each environment. Nominal success may be sacrificed: robust HealPQ in long outages achieves 68.10\% nominal success at the relaxed 15-frame ceiling versus 72.66\% for nominal matched HealPQ. A model-risk preference is needed to choose between the rules.
+\section{Executable Cryptographic Transport Validation}
+\subsection{Harness and threat boundary}
+We implement the sequential ML-KEM-768 exchange with OpenSSL 3.5.5 via \texttt{genpkey}, \texttt{pkey} and \texttt{pkeyutl}, and two real UDP sockets bound to loopback. The 1,184-byte encapsulation key is extracted from a validated DER wrapper, fragmented, reconstructed by the logical receiver, and rewrapped for encapsulation. The 1,088-byte ciphertext is fragmented similarly and reconstructed before decapsulation. Both parties compute a transcript-bound confirmation and direction-separated application probe keys using HMAC-SHA-256. The confirmation binds the epoch and hash of the key/ciphertext transcript with a distinct domain label. AES-GCM protects a synthetic application probe in each direction after the final ACK. Network event draws alone are seeded; KEM randomness, transport key, epoch and probe nonces come from the cryptographic library or system. Temporary files are removed on normal completion; secure memory erasure is not established.
+
+Data frames contain a 16-byte session/sequence/direction/type/length header, 256 padded bytes and a 32-byte HMAC. ACKs contain a 16-byte header and 32-byte tag. Authentication assumes an independently provisioned uncompromised 32-byte symmetric key and clean endpoints when fresh entropy is generated. This assumption is stronger than arbitrary endpoint state compromise. An adversary holding the transport key is outside the demonstrated scope. Neither real Signal nor PQ3 authentication and epoch derivation are implemented.
+
+The harness centrally orchestrates two local endpoints, checks bytes and tags, and enforces ordered idempotent fragment acceptance. Data may be accepted while ACK is erased; retransmitting the current fragment must match stored bytes and cannot append progress twice. Acknowledged progress advances only on valid feedback. Erasures are injected after loopback delivery, before acceptance. For failed exchanges, an independent seeded draw splits data and ACK erasure with equal probability; this preserves modeled progress probability but is not calibrated to real networks. After completion two separate application probes use the newly derived keys. Wrong-old-key and altered-ciphertext tests use an independent random old secret, not actual compromised ratchet state. Application carrier bytes, physical latency, congestion, battery cost, asynchronous devices and deployed messaging are not emulated. UDP refresh bytes are real; ``piggyback'' is a scheduler classification only.
+\begin{lemma}[Conditional prefix invariant]
+Under ideal authenticated-transport semantics, a fixed authorized transcript and at most one outstanding fragment, receiver acceptance is a prefix of the transcript, and acknowledged progress never exceeds accepted progress. Repeated delivery of the current accepted fragment does not change the prefix.
+\end{lemma}
+\begin{IEEEproof}
+Initially both prefixes are empty. Induct on attempts. Rejected or erased data do not append anything. A valid next fragment for the current session/index appends precisely that fragment; an identical duplicate leaves the prefix unchanged. An ACK is accepted only for the current expected sequence, direction and session and corresponds to an accepted fragment. Advancing the acknowledged index preserves the inequality. The next flight is not sent until acknowledgment of the previous flight's final fragment. This proves the invariant under the stipulated ideal integrity, not HMAC unforgeability against quantum attackers or authentication after arbitrary state compromise.
+\end{IEEEproof}
+\begin{figure*}[!t]\centering\includegraphics[width=.94\textwidth]{fig10}\caption{Executed ML-KEM UDP loopback tests. Left: confirmed refresh counts out of 32 seeded histories per case and method. Right: mean actual refresh UDP payload versus reserved ceiling, averaged across the two methods; application probes and lower-layer overhead are excluded. This sample tests implementation consistency, not real-network effect size.}\label{fig:crypto}\end{figure*}
+\subsection{Replay results and negative controls}
+We replay 32 new channel/traffic histories per case per method (guard tuned and HealPQ matched; seed 2026121701). The 384 executed outcomes agree exactly with the abstract simulator in all five trajectory metrics (completion, attempts, frames, censored slots, acknowledged progress). There are 339 completed exchanges; all agree on the 32-byte shared secret, pass confirmation and decrypt both AES-GCM application probes (678 records). Across all replays, including misses, we inject 305 data erasures and 306 ACK erasures, resulting in 296 duplicate receptions. Trace agreement is partly by construction because the event source is shared; these runs test cryptographic data plumbing and phase ordering, not independent empirical network agreement.
+
+Each replay checks six altered or context-mismatched frame inputs: authenticated-body mutation, wrong session, wrong sequence, wrong direction, truncation and wrong type. All 2,304 are rejected. All 678 old-key and 678 tampered-ciphertext decryption probes are rejected. These are selected functional controls, not statistical bounds on adversary success or a symbolic/computational security proof. Valid-authentication-key substitution, delayed feedback beyond a slot, concurrency, malicious authenticated peers, metadata privacy and arbitrary memory compromise are not tested.
+
+Fig.~\ref{fig:crypto} retains the small-sample results by case. Across 384 replays, refresh UDP payload is 1,572,176 bytes against a conservative reservation of 1,586,816 bytes. The difference is the ungenerated ACKs on data erasure. The 39,324 bytes of subsequent application probes are separate. Lower-layer headers, radio retransmissions and energy are excluded. Recorded subprocess wall times do not represent cryptographic operation latency or physical device performance.
+\section{Discussion and Limitations}
+\subsection{Implications for scheduler selection}
+The primary result is a quantified answer to a transport scheduling question. The DP/LP pair establishes the best attainable completion probability under this model and policy class. The residual gap indicates when additional scheduling complexity may be justified. Two synthetic regimes have material nominal matched advantages (5.80 and 4.36 pp); four show near-equivalence. The finite-library hedge mitigates modeled shift but can be conservative or infeasible. An implementation could calibrate carrier and feedback processes, compute the guard's residual certificate and use the stronger policy only where expected benefit exceeds implementation and information costs. This deployment decision rule is not validated on a real messaging system.
+\subsection{Boundaries of the evidence}
+\emph{Cryptographic scope.} Actual standard ML-KEM operations and authenticated application decryption are functional validation. There is no active-adversary PCS proof, hybrid-ratchet composition, erasure guarantee, identity binding, downgrade analysis, multi-device semantics or arbitrary key exposure recovery. A successful fresh secret is necessary in some recovery workflows but is not sufficient to prove future message confidentiality. A precise compromise/authentication model, formal reduction or machine-checked proof, and expert review are required before claiming PCS improvement.
+
+\emph{Protocol comparison.} SPQR's Braid allows parallel partial flights and erasure coding, unlike the serial stop-and-wait transport here. PQ3 is not reproduced. Neither the literature positioning nor the guard comparisons establish superiority over either. A proper comparison should pin an SPQR revision, run upstream tests, integrate an adapter at its chunk-production interface, define comparable safe epoch/key-use outcomes and charge control, feedback, padding and retransmissions at identical hard and expected resource limits on shared traces. PQ3 comparisons need authorized implementation or documented trace access and protocol-specific semantics.
+
+\emph{Network scope.} Conditional independent arrivals, observed state, known parameters, one atomic exchange per slot and a common credit ledger are assumptions. Queues, radio state, duty cycling, ACK delays beyond a slot, concurrent flows, congestion, partial observability and application-message latency are not modeled. Physical mobile/edge trials with timestamped logs, varied bidirectional traffic, clock uncertainty and calibrated energy instrumentation are required. Nominal resource feasibility does not extend automatically to distribution shift; the hedge covers only four declared environments and a finite library.
+
+\emph{Provenance and evaluation.} All traffic and loss distributions are authored; none are held-out measured traces. The original HealPQ source archive from earlier iterations was unavailable. This is a new self-contained reconstruction and earlier numerical values are not pooled with it. No external team has reproduced this release. The accompanying artifact enables reproduction but does not constitute external review. This is an author-review manuscript, not a certification of journal readiness or acceptance.
+\section{Conclusion}
+HealPQ formulates deadline-aware directional post-quantum key refresh as constrained finite-horizon scheduling. Matching the tuned guard's actual attempts and data-frame expenditure yields an upper bound on the remaining benefit. Sparse traffic and a reverse-direction delivery bottleneck give the strongest nominal matched gains; several other cases show near-equivalence. Stress exposes reversals and expected resource overruns; a library-restricted hedge improves worst-case outcomes over its declared environments. ML-KEM and UDP loopback replays substantiate the refresh progress semantics, confirmation and application decryption. The study provides a reproducible scheduling and transport foundation. Full-ratchet integration, realistic independent traces and verified security composition are required for the stronger secure-messaging claim.
+\section*{Code and data availability}
+The accompanying archive contains exact and independent solvers, simulation and stress scripts, OpenSSL UDP harness, all tabular results, compressed per-episode outcomes and policy tables, ten vector figures, run logs, environment versions and checksums. The Overleaf project contains the \LaTeX{} source, bibliography and figures. All data are synthetic or generated by local loopback; no private messaging records were used. The release has not been deposited with a persistent public identifier. Authors must supply approved authorship, funding, conflict-of-interest and availability declarations before submission.
+\begin{thebibliography}{12}
+\bibitem{alwen} J. Alwen, S. Coretti, and Y. Dodis, ``The Double Ratchet: Security notions, proofs, and modularization for the Signal protocol,'' in \emph{EUROCRYPT}, 2019. \url{https://eprint.iacr.org/2018/1037}.
+\bibitem{auerbach2025} B. Auerbach, Y. Dodis, D. Jost, S. Katsumata, and R. Schmidt, ``How to compare bandwidth constrained two-party secure messaging protocols: A quest for a more efficient and secure post-quantum protocol,'' in \emph{34th USENIX Security Symposium}, 2025, pp. 6717--6736. \url{https://www.usenix.org/conference/usenixsecurity25/presentation/auerbach}.
+\bibitem{double} Signal, ``The Double Ratchet Algorithm,'' Sec. 5, protocol specification. \url{https://signal.org/docs/specifications/doubleratchet/}.
+\bibitem{nist203} National Institute of Standards and Technology, ``Module-Lattice-Based Key-Encapsulation Mechanism Standard,'' FIPS 203, Aug. 2024. \url{https://doi.org/10.6028/NIST.FIPS.203}.
+\bibitem{braid} R. Schmidt, ``The ML-KEM Braid Protocol,'' rev. 1, updated Sept. 26, 2025. \url{https://signal.org/docs/specifications/mlkembraid/}.
+\bibitem{signalblog} G. Connell and R. Schmidt, ``Signal Protocol and Post-Quantum Ratchets,'' Oct. 2, 2025. \url{https://signal.org/blog/spqr/}.
+\bibitem{pq3} Apple Security Research, ``iMessage with PQ3: The new state of the art in quantum-secure messaging at scale,'' Feb. 21, 2024. \url{https://security.apple.com/blog/imessage-pq3/}.
+\bibitem{basin} D. Basin, F. Linker, and R. Sasse, ``A Formal Analysis of the iMessage PQ3 Messaging Protocol,'' technical report, 2024. \url{https://security.apple.com/assets/files/A_Formal_Analysis_of_the_iMessage_PQ3_Messaging_Protocol_Basin_et_al.pdf}.
+\bibitem{altman} E. Altman, \emph{Constrained Markov Decision Processes}. Chapman \& Hall/CRC, 1999.
+\bibitem{spqr} Signal, ``Sparse Post Quantum Ratchet (SPQR),'' software repository, accessed Dec. 16, 2026. \url{https://github.com/signalapp/SparsePostQuantumRatchet}.
+\bibitem{gilbert} E. N. Gilbert, ``Capacity of a burst-noise channel,'' \emph{Bell System Technical Journal}, vol. 39, no. 5, pp. 1253--1265, 1960, doi: 10.1002/j.1538-7305.1960.tb03959.x.
+\bibitem{elliott} E. O. Elliott, ``Estimates of error rates for codes on burst-noise channels,'' \emph{Bell System Technical Journal}, vol. 42, no. 5, pp. 1977--1997, 1963, doi: 10.1002/j.1538-7305.1963.tb00955.x.
+\end{thebibliography}
+\end{document}

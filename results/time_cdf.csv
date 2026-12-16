@@ -1,0 +1,1153 @@
+case,method,slot,cdf
+Balanced,Wait,1,0.0
+Balanced,Wait,2,0.0
+Balanced,Wait,3,0.0
+Balanced,Wait,4,0.0
+Balanced,Wait,5,0.0
+Balanced,Wait,6,0.0
+Balanced,Wait,7,0.0
+Balanced,Wait,8,0.0
+Balanced,Wait,9,0.0
+Balanced,Wait,10,0.0
+Balanced,Wait,11,5e-05
+Balanced,Wait,12,5e-05
+Balanced,Wait,13,7.5e-05
+Balanced,Wait,14,0.00035
+Balanced,Wait,15,0.0009
+Balanced,Wait,16,0.001875
+Balanced,Wait,17,0.003525
+Balanced,Wait,18,0.006875
+Balanced,Wait,19,0.0115
+Balanced,Wait,20,0.0183
+Balanced,Wait,21,0.027575
+Balanced,Wait,22,0.038825
+Balanced,Wait,23,0.0538
+Balanced,Wait,24,0.072225
+Balanced,Wait,25,0.092975
+Balanced,Wait,26,0.116625
+Balanced,Wait,27,0.144075
+Balanced,Wait,28,0.172675
+Balanced,Wait,29,0.20455
+Balanced,Wait,30,0.23835
+Balanced,Wait,31,0.274475
+Balanced,Wait,32,0.31385
+Balanced,Greedy,1,0.0
+Balanced,Greedy,2,0.0
+Balanced,Greedy,3,0.0
+Balanced,Greedy,4,0.0
+Balanced,Greedy,5,0.0
+Balanced,Greedy,6,0.0
+Balanced,Greedy,7,0.0
+Balanced,Greedy,8,0.0
+Balanced,Greedy,9,0.0
+Balanced,Greedy,10,0.0
+Balanced,Greedy,11,0.199375
+Balanced,Greedy,12,0.41095
+Balanced,Greedy,13,0.585975
+Balanced,Greedy,14,0.7127
+Balanced,Greedy,15,0.8002
+Balanced,Greedy,16,0.851
+Balanced,Greedy,17,0.882325
+Balanced,Greedy,18,0.901825
+Balanced,Greedy,19,0.9152
+Balanced,Greedy,20,0.926
+Balanced,Greedy,21,0.934975
+Balanced,Greedy,22,0.94285
+Balanced,Greedy,23,0.9503
+Balanced,Greedy,24,0.956525
+Balanced,Greedy,25,0.962425
+Balanced,Greedy,26,0.9673
+Balanced,Greedy,27,0.97175
+Balanced,Greedy,28,0.9755
+Balanced,Greedy,29,0.97885
+Balanced,Greedy,30,0.98195
+Balanced,Greedy,31,0.98495
+Balanced,Greedy,32,0.98725
+Balanced,Guard tuned,1,0.0
+Balanced,Guard tuned,2,0.0
+Balanced,Guard tuned,3,0.0
+Balanced,Guard tuned,4,0.0
+Balanced,Guard tuned,5,0.0
+Balanced,Guard tuned,6,0.0
+Balanced,Guard tuned,7,0.0
+Balanced,Guard tuned,8,0.0
+Balanced,Guard tuned,9,0.0
+Balanced,Guard tuned,10,0.0
+Balanced,Guard tuned,11,0.00245
+Balanced,Guard tuned,12,0.012325
+Balanced,Guard tuned,13,0.036525
+Balanced,Guard tuned,14,0.08335
+Balanced,Guard tuned,15,0.1623
+Balanced,Guard tuned,16,0.284125
+Balanced,Guard tuned,17,0.4326
+Balanced,Guard tuned,18,0.573475
+Balanced,Guard tuned,19,0.6874
+Balanced,Guard tuned,20,0.773275
+Balanced,Guard tuned,21,0.834275
+Balanced,Guard tuned,22,0.876975
+Balanced,Guard tuned,23,0.9102
+Balanced,Guard tuned,24,0.933775
+Balanced,Guard tuned,25,0.952875
+Balanced,Guard tuned,26,0.9665
+Balanced,Guard tuned,27,0.977475
+Balanced,Guard tuned,28,0.985075
+Balanced,Guard tuned,29,0.990525
+Balanced,Guard tuned,30,0.99405
+Balanced,Guard tuned,31,0.996525
+Balanced,Guard tuned,32,0.9978
+Balanced,HealPQ matched,1,0.0
+Balanced,HealPQ matched,2,0.0
+Balanced,HealPQ matched,3,0.0
+Balanced,HealPQ matched,4,0.0
+Balanced,HealPQ matched,5,0.0
+Balanced,HealPQ matched,6,0.0
+Balanced,HealPQ matched,7,0.0
+Balanced,HealPQ matched,8,0.0
+Balanced,HealPQ matched,9,0.0
+Balanced,HealPQ matched,10,0.0
+Balanced,HealPQ matched,11,0.003525
+Balanced,HealPQ matched,12,0.018575
+Balanced,HealPQ matched,13,0.049875
+Balanced,HealPQ matched,14,0.10375
+Balanced,HealPQ matched,15,0.1803
+Balanced,HealPQ matched,16,0.277175
+Balanced,HealPQ matched,17,0.407325
+Balanced,HealPQ matched,18,0.520875
+Balanced,HealPQ matched,19,0.620625
+Balanced,HealPQ matched,20,0.732625
+Balanced,HealPQ matched,21,0.859725
+Balanced,HealPQ matched,22,0.902125
+Balanced,HealPQ matched,23,0.93115
+Balanced,HealPQ matched,24,0.950775
+Balanced,HealPQ matched,25,0.965825
+Balanced,HealPQ matched,26,0.978425
+Balanced,HealPQ matched,27,0.98785
+Balanced,HealPQ matched,28,0.993075
+Balanced,HealPQ matched,29,0.996425
+Balanced,HealPQ matched,30,0.997875
+Balanced,HealPQ matched,31,0.998725
+Balanced,HealPQ matched,32,0.999125
+Balanced,HealPQ common,1,0.0
+Balanced,HealPQ common,2,0.0
+Balanced,HealPQ common,3,0.0
+Balanced,HealPQ common,4,0.0
+Balanced,HealPQ common,5,0.0
+Balanced,HealPQ common,6,0.0
+Balanced,HealPQ common,7,0.0
+Balanced,HealPQ common,8,0.0
+Balanced,HealPQ common,9,0.0
+Balanced,HealPQ common,10,0.0
+Balanced,HealPQ common,11,0.003875
+Balanced,HealPQ common,12,0.018375
+Balanced,HealPQ common,13,0.04945
+Balanced,HealPQ common,14,0.104575
+Balanced,HealPQ common,15,0.181875
+Balanced,HealPQ common,16,0.275125
+Balanced,HealPQ common,17,0.39085
+Balanced,HealPQ common,18,0.50735
+Balanced,HealPQ common,19,0.61975
+Balanced,HealPQ common,20,0.72075
+Balanced,HealPQ common,21,0.808875
+Balanced,HealPQ common,22,0.8834
+Balanced,HealPQ common,23,0.9291
+Balanced,HealPQ common,24,0.955475
+Balanced,HealPQ common,25,0.973375
+Balanced,HealPQ common,26,0.984125
+Balanced,HealPQ common,27,0.99095
+Balanced,HealPQ common,28,0.994825
+Balanced,HealPQ common,29,0.996775
+Balanced,HealPQ common,30,0.99795
+Balanced,HealPQ common,31,0.99875
+Balanced,HealPQ common,32,0.999225
+Balanced,HealPQ cap,1,0.0
+Balanced,HealPQ cap,2,0.0
+Balanced,HealPQ cap,3,0.0
+Balanced,HealPQ cap,4,0.0
+Balanced,HealPQ cap,5,0.0
+Balanced,HealPQ cap,6,0.0
+Balanced,HealPQ cap,7,0.0
+Balanced,HealPQ cap,8,0.0
+Balanced,HealPQ cap,9,0.0
+Balanced,HealPQ cap,10,0.0
+Balanced,HealPQ cap,11,0.140325
+Balanced,HealPQ cap,12,0.2787
+Balanced,HealPQ cap,13,0.404275
+Balanced,HealPQ cap,14,0.515375
+Balanced,HealPQ cap,15,0.61255
+Balanced,HealPQ cap,16,0.694125
+Balanced,HealPQ cap,17,0.7631
+Balanced,HealPQ cap,18,0.8186
+Balanced,HealPQ cap,19,0.863275
+Balanced,HealPQ cap,20,0.900775
+Balanced,HealPQ cap,21,0.928025
+Balanced,HealPQ cap,22,0.948025
+Balanced,HealPQ cap,23,0.963425
+Balanced,HealPQ cap,24,0.9741
+Balanced,HealPQ cap,25,0.983325
+Balanced,HealPQ cap,26,0.988775
+Balanced,HealPQ cap,27,0.9927
+Balanced,HealPQ cap,28,0.9955
+Balanced,HealPQ cap,29,0.997175
+Balanced,HealPQ cap,30,0.998275
+Balanced,HealPQ cap,31,0.99895
+Balanced,HealPQ cap,32,0.9993
+Sparse,Wait,1,0.0
+Sparse,Wait,2,0.0
+Sparse,Wait,3,0.0
+Sparse,Wait,4,0.0
+Sparse,Wait,5,0.0
+Sparse,Wait,6,0.0
+Sparse,Wait,7,0.0
+Sparse,Wait,8,0.0
+Sparse,Wait,9,0.0
+Sparse,Wait,10,0.0
+Sparse,Wait,11,0.0
+Sparse,Wait,12,0.0
+Sparse,Wait,13,0.0
+Sparse,Wait,14,0.0
+Sparse,Wait,15,0.0
+Sparse,Wait,16,0.0
+Sparse,Wait,17,0.0
+Sparse,Wait,18,0.0
+Sparse,Wait,19,0.0
+Sparse,Wait,20,0.0
+Sparse,Wait,21,0.0
+Sparse,Wait,22,0.0
+Sparse,Wait,23,0.0
+Sparse,Wait,24,2.5e-05
+Sparse,Wait,25,2.5e-05
+Sparse,Wait,26,2.5e-05
+Sparse,Wait,27,5e-05
+Sparse,Wait,28,5e-05
+Sparse,Wait,29,0.0001
+Sparse,Wait,30,0.0001
+Sparse,Wait,31,0.0002
+Sparse,Wait,32,0.0002
+Sparse,Greedy,1,0.0
+Sparse,Greedy,2,0.0
+Sparse,Greedy,3,0.0
+Sparse,Greedy,4,0.0
+Sparse,Greedy,5,0.0
+Sparse,Greedy,6,0.0
+Sparse,Greedy,7,0.0
+Sparse,Greedy,8,0.0
+Sparse,Greedy,9,0.0
+Sparse,Greedy,10,0.0
+Sparse,Greedy,11,0.1988
+Sparse,Greedy,12,0.4108
+Sparse,Greedy,13,0.54915
+Sparse,Greedy,14,0.6126
+Sparse,Greedy,15,0.64035
+Sparse,Greedy,16,0.656075
+Sparse,Greedy,17,0.670225
+Sparse,Greedy,18,0.6829
+Sparse,Greedy,19,0.695475
+Sparse,Greedy,20,0.7071
+Sparse,Greedy,21,0.718275
+Sparse,Greedy,22,0.730125
+Sparse,Greedy,23,0.741175
+Sparse,Greedy,24,0.752
+Sparse,Greedy,25,0.7621
+Sparse,Greedy,26,0.7716
+Sparse,Greedy,27,0.779675
+Sparse,Greedy,28,0.788975
+Sparse,Greedy,29,0.79755
+Sparse,Greedy,30,0.806625
+Sparse,Greedy,31,0.81455
+Sparse,Greedy,32,0.822475
+Sparse,Guard tuned,1,0.0
+Sparse,Guard tuned,2,0.0
+Sparse,Guard tuned,3,0.0
+Sparse,Guard tuned,4,0.0
+Sparse,Guard tuned,5,0.0
+Sparse,Guard tuned,6,0.0
+Sparse,Guard tuned,7,0.0
+Sparse,Guard tuned,8,0.0
+Sparse,Guard tuned,9,0.0
+Sparse,Guard tuned,10,0.0
+Sparse,Guard tuned,11,0.0
+Sparse,Guard tuned,12,0.0
+Sparse,Guard tuned,13,0.0
+Sparse,Guard tuned,14,0.0
+Sparse,Guard tuned,15,0.0
+Sparse,Guard tuned,16,0.0
+Sparse,Guard tuned,17,0.0
+Sparse,Guard tuned,18,5e-05
+Sparse,Guard tuned,19,0.000825
+Sparse,Guard tuned,20,0.0048
+Sparse,Guard tuned,21,0.0218
+Sparse,Guard tuned,22,0.068125
+Sparse,Guard tuned,23,0.157
+Sparse,Guard tuned,24,0.2841
+Sparse,Guard tuned,25,0.40165
+Sparse,Guard tuned,26,0.4905
+Sparse,Guard tuned,27,0.54765
+Sparse,Guard tuned,28,0.5861
+Sparse,Guard tuned,29,0.61295
+Sparse,Guard tuned,30,0.631425
+Sparse,Guard tuned,31,0.646325
+Sparse,Guard tuned,32,0.656275
+Sparse,HealPQ matched,1,0.0
+Sparse,HealPQ matched,2,0.0
+Sparse,HealPQ matched,3,0.0
+Sparse,HealPQ matched,4,0.0
+Sparse,HealPQ matched,5,0.0
+Sparse,HealPQ matched,6,0.0
+Sparse,HealPQ matched,7,0.0
+Sparse,HealPQ matched,8,0.0
+Sparse,HealPQ matched,9,0.0
+Sparse,HealPQ matched,10,0.0
+Sparse,HealPQ matched,11,0.0
+Sparse,HealPQ matched,12,0.0
+Sparse,HealPQ matched,13,2.5e-05
+Sparse,HealPQ matched,14,7.5e-05
+Sparse,HealPQ matched,15,0.0002
+Sparse,HealPQ matched,16,0.000625
+Sparse,HealPQ matched,17,0.001325
+Sparse,HealPQ matched,18,0.0027
+Sparse,HealPQ matched,19,0.008325
+Sparse,HealPQ matched,20,0.017625
+Sparse,HealPQ matched,21,0.02935
+Sparse,HealPQ matched,22,0.0616
+Sparse,HealPQ matched,23,0.1076
+Sparse,HealPQ matched,24,0.154725
+Sparse,HealPQ matched,25,0.19935
+Sparse,HealPQ matched,26,0.5155
+Sparse,HealPQ matched,27,0.5846
+Sparse,HealPQ matched,28,0.629375
+Sparse,HealPQ matched,29,0.659175
+Sparse,HealPQ matched,30,0.69065
+Sparse,HealPQ matched,31,0.70815
+Sparse,HealPQ matched,32,0.71635
+Sparse,HealPQ common,1,0.0
+Sparse,HealPQ common,2,0.0
+Sparse,HealPQ common,3,0.0
+Sparse,HealPQ common,4,0.0
+Sparse,HealPQ common,5,0.0
+Sparse,HealPQ common,6,0.0
+Sparse,HealPQ common,7,0.0
+Sparse,HealPQ common,8,0.0
+Sparse,HealPQ common,9,0.0
+Sparse,HealPQ common,10,0.0
+Sparse,HealPQ common,11,0.0
+Sparse,HealPQ common,12,0.0
+Sparse,HealPQ common,13,0.0
+Sparse,HealPQ common,14,0.0
+Sparse,HealPQ common,15,0.0
+Sparse,HealPQ common,16,7.5e-05
+Sparse,HealPQ common,17,0.0002
+Sparse,HealPQ common,18,0.00035
+Sparse,HealPQ common,19,0.00125
+Sparse,HealPQ common,20,0.003075
+Sparse,HealPQ common,21,0.005925
+Sparse,HealPQ common,22,0.01345
+Sparse,HealPQ common,23,0.025
+Sparse,HealPQ common,24,0.040825
+Sparse,HealPQ common,25,0.091625
+Sparse,HealPQ common,26,0.142225
+Sparse,HealPQ common,27,0.18955
+Sparse,HealPQ common,28,0.53665
+Sparse,HealPQ common,29,0.6076
+Sparse,HealPQ common,30,0.674075
+Sparse,HealPQ common,31,0.7072
+Sparse,HealPQ common,32,0.722925
+Sparse,HealPQ cap,1,0.0
+Sparse,HealPQ cap,2,0.0
+Sparse,HealPQ cap,3,0.0
+Sparse,HealPQ cap,4,0.0
+Sparse,HealPQ cap,5,0.0
+Sparse,HealPQ cap,6,0.0
+Sparse,HealPQ cap,7,0.0
+Sparse,HealPQ cap,8,0.0
+Sparse,HealPQ cap,9,0.0
+Sparse,HealPQ cap,10,0.0
+Sparse,HealPQ cap,11,0.134375
+Sparse,HealPQ cap,12,0.267825
+Sparse,HealPQ cap,13,0.385
+Sparse,HealPQ cap,14,0.49065
+Sparse,HealPQ cap,15,0.58165
+Sparse,HealPQ cap,16,0.659475
+Sparse,HealPQ cap,17,0.726975
+Sparse,HealPQ cap,18,0.782325
+Sparse,HealPQ cap,19,0.82745
+Sparse,HealPQ cap,20,0.864525
+Sparse,HealPQ cap,21,0.894175
+Sparse,HealPQ cap,22,0.917475
+Sparse,HealPQ cap,23,0.935075
+Sparse,HealPQ cap,24,0.9482
+Sparse,HealPQ cap,25,0.9596
+Sparse,HealPQ cap,26,0.9685
+Sparse,HealPQ cap,27,0.975825
+Sparse,HealPQ cap,28,0.9813
+Sparse,HealPQ cap,29,0.985975
+Sparse,HealPQ cap,30,0.988825
+Sparse,HealPQ cap,31,0.9918
+Sparse,HealPQ cap,32,0.993375
+Asymmetric,Wait,1,0.0
+Asymmetric,Wait,2,0.0
+Asymmetric,Wait,3,0.0
+Asymmetric,Wait,4,0.0
+Asymmetric,Wait,5,0.0
+Asymmetric,Wait,6,0.0
+Asymmetric,Wait,7,0.0
+Asymmetric,Wait,8,0.0
+Asymmetric,Wait,9,0.0
+Asymmetric,Wait,10,0.0
+Asymmetric,Wait,11,0.0
+Asymmetric,Wait,12,0.0
+Asymmetric,Wait,13,0.0
+Asymmetric,Wait,14,0.0
+Asymmetric,Wait,15,0.0
+Asymmetric,Wait,16,0.0
+Asymmetric,Wait,17,0.0
+Asymmetric,Wait,18,7.5e-05
+Asymmetric,Wait,19,7.5e-05
+Asymmetric,Wait,20,0.0001
+Asymmetric,Wait,21,0.000125
+Asymmetric,Wait,22,0.000325
+Asymmetric,Wait,23,0.0005
+Asymmetric,Wait,24,0.00075
+Asymmetric,Wait,25,0.001025
+Asymmetric,Wait,26,0.001525
+Asymmetric,Wait,27,0.00195
+Asymmetric,Wait,28,0.002525
+Asymmetric,Wait,29,0.003175
+Asymmetric,Wait,30,0.00405
+Asymmetric,Wait,31,0.00525
+Asymmetric,Wait,32,0.00635
+Asymmetric,Greedy,1,0.0
+Asymmetric,Greedy,2,0.0
+Asymmetric,Greedy,3,0.0
+Asymmetric,Greedy,4,0.0
+Asymmetric,Greedy,5,0.0
+Asymmetric,Greedy,6,0.0
+Asymmetric,Greedy,7,0.0
+Asymmetric,Greedy,8,0.0
+Asymmetric,Greedy,9,0.0
+Asymmetric,Greedy,10,0.0
+Asymmetric,Greedy,11,0.163525
+Asymmetric,Greedy,12,0.357625
+Asymmetric,Greedy,13,0.52935
+Asymmetric,Greedy,14,0.66665
+Asymmetric,Greedy,15,0.7618
+Asymmetric,Greedy,16,0.825825
+Asymmetric,Greedy,17,0.859825
+Asymmetric,Greedy,18,0.8812
+Asymmetric,Greedy,19,0.893875
+Asymmetric,Greedy,20,0.90115
+Asymmetric,Greedy,21,0.9063
+Asymmetric,Greedy,22,0.910125
+Asymmetric,Greedy,23,0.914425
+Asymmetric,Greedy,24,0.91745
+Asymmetric,Greedy,25,0.9202
+Asymmetric,Greedy,26,0.9225
+Asymmetric,Greedy,27,0.925
+Asymmetric,Greedy,28,0.92725
+Asymmetric,Greedy,29,0.92945
+Asymmetric,Greedy,30,0.9316
+Asymmetric,Greedy,31,0.93395
+Asymmetric,Greedy,32,0.936325
+Asymmetric,Guard tuned,1,0.0
+Asymmetric,Guard tuned,2,0.0
+Asymmetric,Guard tuned,3,0.0
+Asymmetric,Guard tuned,4,0.0
+Asymmetric,Guard tuned,5,0.0
+Asymmetric,Guard tuned,6,0.0
+Asymmetric,Guard tuned,7,0.0
+Asymmetric,Guard tuned,8,0.0
+Asymmetric,Guard tuned,9,0.0
+Asymmetric,Guard tuned,10,0.0
+Asymmetric,Guard tuned,11,0.0
+Asymmetric,Guard tuned,12,0.0
+Asymmetric,Guard tuned,13,0.0
+Asymmetric,Guard tuned,14,0.154575
+Asymmetric,Guard tuned,15,0.2899
+Asymmetric,Guard tuned,16,0.40225
+Asymmetric,Guard tuned,17,0.495525
+Asymmetric,Guard tuned,18,0.571225
+Asymmetric,Guard tuned,19,0.633275
+Asymmetric,Guard tuned,20,0.72335
+Asymmetric,Guard tuned,21,0.78825
+Asymmetric,Guard tuned,22,0.838625
+Asymmetric,Guard tuned,23,0.8781
+Asymmetric,Guard tuned,24,0.9082
+Asymmetric,Guard tuned,25,0.9323
+Asymmetric,Guard tuned,26,0.952675
+Asymmetric,Guard tuned,27,0.966575
+Asymmetric,Guard tuned,28,0.98
+Asymmetric,Guard tuned,29,0.98795
+Asymmetric,Guard tuned,30,0.992525
+Asymmetric,Guard tuned,31,0.995475
+Asymmetric,Guard tuned,32,0.997475
+Asymmetric,HealPQ matched,1,0.0
+Asymmetric,HealPQ matched,2,0.0
+Asymmetric,HealPQ matched,3,0.0
+Asymmetric,HealPQ matched,4,0.0
+Asymmetric,HealPQ matched,5,0.0
+Asymmetric,HealPQ matched,6,0.0
+Asymmetric,HealPQ matched,7,0.0
+Asymmetric,HealPQ matched,8,0.0
+Asymmetric,HealPQ matched,9,0.0
+Asymmetric,HealPQ matched,10,0.0
+Asymmetric,HealPQ matched,11,0.00025
+Asymmetric,HealPQ matched,12,0.00445
+Asymmetric,HealPQ matched,13,0.014325
+Asymmetric,HealPQ matched,14,0.030925
+Asymmetric,HealPQ matched,15,0.07135
+Asymmetric,HealPQ matched,16,0.1553
+Asymmetric,HealPQ matched,17,0.3766
+Asymmetric,HealPQ matched,18,0.54035
+Asymmetric,HealPQ matched,19,0.656325
+Asymmetric,HealPQ matched,20,0.74045
+Asymmetric,HealPQ matched,21,0.805825
+Asymmetric,HealPQ matched,22,0.854625
+Asymmetric,HealPQ matched,23,0.89195
+Asymmetric,HealPQ matched,24,0.9213
+Asymmetric,HealPQ matched,25,0.948175
+Asymmetric,HealPQ matched,26,0.97255
+Asymmetric,HealPQ matched,27,0.9836
+Asymmetric,HealPQ matched,28,0.990175
+Asymmetric,HealPQ matched,29,0.993875
+Asymmetric,HealPQ matched,30,0.99625
+Asymmetric,HealPQ matched,31,0.9975
+Asymmetric,HealPQ matched,32,0.9985
+Asymmetric,HealPQ common,1,0.0
+Asymmetric,HealPQ common,2,0.0
+Asymmetric,HealPQ common,3,0.0
+Asymmetric,HealPQ common,4,0.0
+Asymmetric,HealPQ common,5,0.0
+Asymmetric,HealPQ common,6,0.0
+Asymmetric,HealPQ common,7,0.0
+Asymmetric,HealPQ common,8,0.0
+Asymmetric,HealPQ common,9,0.0
+Asymmetric,HealPQ common,10,0.0
+Asymmetric,HealPQ common,11,0.00025
+Asymmetric,HealPQ common,12,0.00445
+Asymmetric,HealPQ common,13,0.014325
+Asymmetric,HealPQ common,14,0.030925
+Asymmetric,HealPQ common,15,0.07135
+Asymmetric,HealPQ common,16,0.1553
+Asymmetric,HealPQ common,17,0.3766
+Asymmetric,HealPQ common,18,0.54035
+Asymmetric,HealPQ common,19,0.656325
+Asymmetric,HealPQ common,20,0.74045
+Asymmetric,HealPQ common,21,0.805825
+Asymmetric,HealPQ common,22,0.854625
+Asymmetric,HealPQ common,23,0.89195
+Asymmetric,HealPQ common,24,0.9213
+Asymmetric,HealPQ common,25,0.948175
+Asymmetric,HealPQ common,26,0.97255
+Asymmetric,HealPQ common,27,0.9836
+Asymmetric,HealPQ common,28,0.990175
+Asymmetric,HealPQ common,29,0.993875
+Asymmetric,HealPQ common,30,0.99625
+Asymmetric,HealPQ common,31,0.9975
+Asymmetric,HealPQ common,32,0.9985
+Asymmetric,HealPQ cap,1,0.0
+Asymmetric,HealPQ cap,2,0.0
+Asymmetric,HealPQ cap,3,0.0
+Asymmetric,HealPQ cap,4,0.0
+Asymmetric,HealPQ cap,5,0.0
+Asymmetric,HealPQ cap,6,0.0
+Asymmetric,HealPQ cap,7,0.0
+Asymmetric,HealPQ cap,8,0.0
+Asymmetric,HealPQ cap,9,0.0
+Asymmetric,HealPQ cap,10,0.0
+Asymmetric,HealPQ cap,11,0.119725
+Asymmetric,HealPQ cap,12,0.258325
+Asymmetric,HealPQ cap,13,0.38855
+Asymmetric,HealPQ cap,14,0.50405
+Asymmetric,HealPQ cap,15,0.604525
+Asymmetric,HealPQ cap,16,0.6891
+Asymmetric,HealPQ cap,17,0.758675
+Asymmetric,HealPQ cap,18,0.81555
+Asymmetric,HealPQ cap,19,0.8606
+Asymmetric,HealPQ cap,20,0.89475
+Asymmetric,HealPQ cap,21,0.9223
+Asymmetric,HealPQ cap,22,0.943225
+Asymmetric,HealPQ cap,23,0.959275
+Asymmetric,HealPQ cap,24,0.9715
+Asymmetric,HealPQ cap,25,0.981325
+Asymmetric,HealPQ cap,26,0.98695
+Asymmetric,HealPQ cap,27,0.990775
+Asymmetric,HealPQ cap,28,0.993775
+Asymmetric,HealPQ cap,29,0.99565
+Asymmetric,HealPQ cap,30,0.9971
+Asymmetric,HealPQ cap,31,0.997875
+Asymmetric,HealPQ cap,32,0.99875
+Long outages,Wait,1,0.0
+Long outages,Wait,2,0.0
+Long outages,Wait,3,0.0
+Long outages,Wait,4,0.0
+Long outages,Wait,5,0.0
+Long outages,Wait,6,0.0
+Long outages,Wait,7,0.0
+Long outages,Wait,8,0.0
+Long outages,Wait,9,0.0
+Long outages,Wait,10,0.0
+Long outages,Wait,11,0.0
+Long outages,Wait,12,0.0
+Long outages,Wait,13,5e-05
+Long outages,Wait,14,0.00015
+Long outages,Wait,15,0.000375
+Long outages,Wait,16,0.001075
+Long outages,Wait,17,0.0021
+Long outages,Wait,18,0.00305
+Long outages,Wait,19,0.004775
+Long outages,Wait,20,0.00705
+Long outages,Wait,21,0.01045
+Long outages,Wait,22,0.01425
+Long outages,Wait,23,0.019025
+Long outages,Wait,24,0.02455
+Long outages,Wait,25,0.030725
+Long outages,Wait,26,0.0384
+Long outages,Wait,27,0.04555
+Long outages,Wait,28,0.053775
+Long outages,Wait,29,0.0633
+Long outages,Wait,30,0.072825
+Long outages,Wait,31,0.08245
+Long outages,Wait,32,0.092875
+Long outages,Greedy,1,0.0
+Long outages,Greedy,2,0.0
+Long outages,Greedy,3,0.0
+Long outages,Greedy,4,0.0
+Long outages,Greedy,5,0.0
+Long outages,Greedy,6,0.0
+Long outages,Greedy,7,0.0
+Long outages,Greedy,8,0.0
+Long outages,Greedy,9,0.0
+Long outages,Greedy,10,0.0
+Long outages,Greedy,11,0.1161
+Long outages,Greedy,12,0.191975
+Long outages,Greedy,13,0.240875
+Long outages,Greedy,14,0.282075
+Long outages,Greedy,15,0.31775
+Long outages,Greedy,16,0.345325
+Long outages,Greedy,17,0.367725
+Long outages,Greedy,18,0.382825
+Long outages,Greedy,19,0.396525
+Long outages,Greedy,20,0.4086
+Long outages,Greedy,21,0.418875
+Long outages,Greedy,22,0.430225
+Long outages,Greedy,23,0.441025
+Long outages,Greedy,24,0.451675
+Long outages,Greedy,25,0.46265
+Long outages,Greedy,26,0.47305
+Long outages,Greedy,27,0.483525
+Long outages,Greedy,28,0.495525
+Long outages,Greedy,29,0.504975
+Long outages,Greedy,30,0.51595
+Long outages,Greedy,31,0.5257
+Long outages,Greedy,32,0.535575
+Long outages,Guard tuned,1,0.0
+Long outages,Guard tuned,2,0.0
+Long outages,Guard tuned,3,0.0
+Long outages,Guard tuned,4,0.0
+Long outages,Guard tuned,5,0.0
+Long outages,Guard tuned,6,0.0
+Long outages,Guard tuned,7,0.0
+Long outages,Guard tuned,8,0.0
+Long outages,Guard tuned,9,0.0
+Long outages,Guard tuned,10,0.0
+Long outages,Guard tuned,11,0.1106
+Long outages,Guard tuned,12,0.179225
+Long outages,Guard tuned,13,0.221075
+Long outages,Guard tuned,14,0.25885
+Long outages,Guard tuned,15,0.2938
+Long outages,Guard tuned,16,0.327125
+Long outages,Guard tuned,17,0.359225
+Long outages,Guard tuned,18,0.3913
+Long outages,Guard tuned,19,0.4229
+Long outages,Guard tuned,20,0.4518
+Long outages,Guard tuned,21,0.481075
+Long outages,Guard tuned,22,0.5098
+Long outages,Guard tuned,23,0.53575
+Long outages,Guard tuned,24,0.559725
+Long outages,Guard tuned,25,0.584275
+Long outages,Guard tuned,26,0.607775
+Long outages,Guard tuned,27,0.629525
+Long outages,Guard tuned,28,0.6523
+Long outages,Guard tuned,29,0.67345
+Long outages,Guard tuned,30,0.691525
+Long outages,Guard tuned,31,0.710475
+Long outages,Guard tuned,32,0.7262
+Long outages,HealPQ matched,1,0.0
+Long outages,HealPQ matched,2,0.0
+Long outages,HealPQ matched,3,0.0
+Long outages,HealPQ matched,4,0.0
+Long outages,HealPQ matched,5,0.0
+Long outages,HealPQ matched,6,0.0
+Long outages,HealPQ matched,7,0.0
+Long outages,HealPQ matched,8,0.0
+Long outages,HealPQ matched,9,0.0
+Long outages,HealPQ matched,10,0.0
+Long outages,HealPQ matched,11,0.04255
+Long outages,HealPQ matched,12,0.16795
+Long outages,HealPQ matched,13,0.2172
+Long outages,HealPQ matched,14,0.254325
+Long outages,HealPQ matched,15,0.289375
+Long outages,HealPQ matched,16,0.323175
+Long outages,HealPQ matched,17,0.35595
+Long outages,HealPQ matched,18,0.38845
+Long outages,HealPQ matched,19,0.4205
+Long outages,HealPQ matched,20,0.450025
+Long outages,HealPQ matched,21,0.4794
+Long outages,HealPQ matched,22,0.5084
+Long outages,HealPQ matched,23,0.5347
+Long outages,HealPQ matched,24,0.558775
+Long outages,HealPQ matched,25,0.5835
+Long outages,HealPQ matched,26,0.60695
+Long outages,HealPQ matched,27,0.628925
+Long outages,HealPQ matched,28,0.6518
+Long outages,HealPQ matched,29,0.675775
+Long outages,HealPQ matched,30,0.69535
+Long outages,HealPQ matched,31,0.7145
+Long outages,HealPQ matched,32,0.729525
+Long outages,HealPQ common,1,0.0
+Long outages,HealPQ common,2,0.0
+Long outages,HealPQ common,3,0.0
+Long outages,HealPQ common,4,0.0
+Long outages,HealPQ common,5,0.0
+Long outages,HealPQ common,6,0.0
+Long outages,HealPQ common,7,0.0
+Long outages,HealPQ common,8,0.0
+Long outages,HealPQ common,9,0.0
+Long outages,HealPQ common,10,0.0
+Long outages,HealPQ common,11,0.04255
+Long outages,HealPQ common,12,0.09135
+Long outages,HealPQ common,13,0.133725
+Long outages,HealPQ common,14,0.17325
+Long outages,HealPQ common,15,0.209475
+Long outages,HealPQ common,16,0.283825
+Long outages,HealPQ common,17,0.33255
+Long outages,HealPQ common,18,0.3678
+Long outages,HealPQ common,19,0.402025
+Long outages,HealPQ common,20,0.4332
+Long outages,HealPQ common,21,0.4642
+Long outages,HealPQ common,22,0.4948
+Long outages,HealPQ common,23,0.5227
+Long outages,HealPQ common,24,0.548225
+Long outages,HealPQ common,25,0.574
+Long outages,HealPQ common,26,0.599675
+Long outages,HealPQ common,27,0.62435
+Long outages,HealPQ common,28,0.65065
+Long outages,HealPQ common,29,0.6747
+Long outages,HealPQ common,30,0.6953
+Long outages,HealPQ common,31,0.71605
+Long outages,HealPQ common,32,0.7335
+Long outages,HealPQ cap,1,0.0
+Long outages,HealPQ cap,2,0.0
+Long outages,HealPQ cap,3,0.0
+Long outages,HealPQ cap,4,0.0
+Long outages,HealPQ cap,5,0.0
+Long outages,HealPQ cap,6,0.0
+Long outages,HealPQ cap,7,0.0
+Long outages,HealPQ cap,8,0.0
+Long outages,HealPQ cap,9,0.0
+Long outages,HealPQ cap,10,0.0
+Long outages,HealPQ cap,11,0.11235
+Long outages,HealPQ cap,12,0.18225
+Long outages,HealPQ cap,13,0.225175
+Long outages,HealPQ cap,14,0.261525
+Long outages,HealPQ cap,15,0.2959
+Long outages,HealPQ cap,16,0.3302
+Long outages,HealPQ cap,17,0.36255
+Long outages,HealPQ cap,18,0.394525
+Long outages,HealPQ cap,19,0.4275
+Long outages,HealPQ cap,20,0.4566
+Long outages,HealPQ cap,21,0.486375
+Long outages,HealPQ cap,22,0.517275
+Long outages,HealPQ cap,23,0.543875
+Long outages,HealPQ cap,24,0.571075
+Long outages,HealPQ cap,25,0.596075
+Long outages,HealPQ cap,26,0.619975
+Long outages,HealPQ cap,27,0.6455
+Long outages,HealPQ cap,28,0.6679
+Long outages,HealPQ cap,29,0.689175
+Long outages,HealPQ cap,30,0.7098
+Long outages,HealPQ cap,31,0.728675
+Long outages,HealPQ cap,32,0.747225
+Reverse bottleneck,Wait,1,0.0
+Reverse bottleneck,Wait,2,0.0
+Reverse bottleneck,Wait,3,0.0
+Reverse bottleneck,Wait,4,0.0
+Reverse bottleneck,Wait,5,0.0
+Reverse bottleneck,Wait,6,0.0
+Reverse bottleneck,Wait,7,0.0
+Reverse bottleneck,Wait,8,0.0
+Reverse bottleneck,Wait,9,0.0
+Reverse bottleneck,Wait,10,0.0
+Reverse bottleneck,Wait,11,0.0
+Reverse bottleneck,Wait,12,0.0
+Reverse bottleneck,Wait,13,0.0
+Reverse bottleneck,Wait,14,0.0
+Reverse bottleneck,Wait,15,5e-05
+Reverse bottleneck,Wait,16,0.00015
+Reverse bottleneck,Wait,17,0.00035
+Reverse bottleneck,Wait,18,0.00055
+Reverse bottleneck,Wait,19,0.001075
+Reverse bottleneck,Wait,20,0.001675
+Reverse bottleneck,Wait,21,0.002775
+Reverse bottleneck,Wait,22,0.0042
+Reverse bottleneck,Wait,23,0.0061
+Reverse bottleneck,Wait,24,0.0083
+Reverse bottleneck,Wait,25,0.0113
+Reverse bottleneck,Wait,26,0.015225
+Reverse bottleneck,Wait,27,0.020325
+Reverse bottleneck,Wait,28,0.0257
+Reverse bottleneck,Wait,29,0.03165
+Reverse bottleneck,Wait,30,0.038525
+Reverse bottleneck,Wait,31,0.04635
+Reverse bottleneck,Wait,32,0.055175
+Reverse bottleneck,Greedy,1,0.0
+Reverse bottleneck,Greedy,2,0.0
+Reverse bottleneck,Greedy,3,0.0
+Reverse bottleneck,Greedy,4,0.0
+Reverse bottleneck,Greedy,5,0.0
+Reverse bottleneck,Greedy,6,0.0
+Reverse bottleneck,Greedy,7,0.0
+Reverse bottleneck,Greedy,8,0.0
+Reverse bottleneck,Greedy,9,0.0
+Reverse bottleneck,Greedy,10,0.0
+Reverse bottleneck,Greedy,11,0.035375
+Reverse bottleneck,Greedy,12,0.10955
+Reverse bottleneck,Greedy,13,0.205725
+Reverse bottleneck,Greedy,14,0.309575
+Reverse bottleneck,Greedy,15,0.40565
+Reverse bottleneck,Greedy,16,0.4834
+Reverse bottleneck,Greedy,17,0.540125
+Reverse bottleneck,Greedy,18,0.57915
+Reverse bottleneck,Greedy,19,0.6082
+Reverse bottleneck,Greedy,20,0.6313
+Reverse bottleneck,Greedy,21,0.651425
+Reverse bottleneck,Greedy,22,0.6691
+Reverse bottleneck,Greedy,23,0.685425
+Reverse bottleneck,Greedy,24,0.700175
+Reverse bottleneck,Greedy,25,0.715425
+Reverse bottleneck,Greedy,26,0.7295
+Reverse bottleneck,Greedy,27,0.74315
+Reverse bottleneck,Greedy,28,0.755925
+Reverse bottleneck,Greedy,29,0.76795
+Reverse bottleneck,Greedy,30,0.779825
+Reverse bottleneck,Greedy,31,0.79145
+Reverse bottleneck,Greedy,32,0.803375
+Reverse bottleneck,Guard tuned,1,0.0
+Reverse bottleneck,Guard tuned,2,0.0
+Reverse bottleneck,Guard tuned,3,0.0
+Reverse bottleneck,Guard tuned,4,0.0
+Reverse bottleneck,Guard tuned,5,0.0
+Reverse bottleneck,Guard tuned,6,0.0
+Reverse bottleneck,Guard tuned,7,0.0
+Reverse bottleneck,Guard tuned,8,0.0
+Reverse bottleneck,Guard tuned,9,0.0
+Reverse bottleneck,Guard tuned,10,0.0
+Reverse bottleneck,Guard tuned,11,0.0
+Reverse bottleneck,Guard tuned,12,0.0
+Reverse bottleneck,Guard tuned,13,0.0
+Reverse bottleneck,Guard tuned,14,0.014375
+Reverse bottleneck,Guard tuned,15,0.04
+Reverse bottleneck,Guard tuned,16,0.070525
+Reverse bottleneck,Guard tuned,17,0.1062
+Reverse bottleneck,Guard tuned,18,0.14165
+Reverse bottleneck,Guard tuned,19,0.175625
+Reverse bottleneck,Guard tuned,20,0.236725
+Reverse bottleneck,Guard tuned,21,0.31195
+Reverse bottleneck,Guard tuned,22,0.3865
+Reverse bottleneck,Guard tuned,23,0.4581
+Reverse bottleneck,Guard tuned,24,0.52415
+Reverse bottleneck,Guard tuned,25,0.58415
+Reverse bottleneck,Guard tuned,26,0.638925
+Reverse bottleneck,Guard tuned,27,0.684125
+Reverse bottleneck,Guard tuned,28,0.72545
+Reverse bottleneck,Guard tuned,29,0.75905
+Reverse bottleneck,Guard tuned,30,0.78755
+Reverse bottleneck,Guard tuned,31,0.811275
+Reverse bottleneck,Guard tuned,32,0.832175
+Reverse bottleneck,HealPQ matched,1,0.0
+Reverse bottleneck,HealPQ matched,2,0.0
+Reverse bottleneck,HealPQ matched,3,0.0
+Reverse bottleneck,HealPQ matched,4,0.0
+Reverse bottleneck,HealPQ matched,5,0.0
+Reverse bottleneck,HealPQ matched,6,0.0
+Reverse bottleneck,HealPQ matched,7,0.0
+Reverse bottleneck,HealPQ matched,8,0.0
+Reverse bottleneck,HealPQ matched,9,0.0
+Reverse bottleneck,HealPQ matched,10,0.0
+Reverse bottleneck,HealPQ matched,11,0.0
+Reverse bottleneck,HealPQ matched,12,0.0001
+Reverse bottleneck,HealPQ matched,13,0.00145
+Reverse bottleneck,HealPQ matched,14,0.00525
+Reverse bottleneck,HealPQ matched,15,0.012825
+Reverse bottleneck,HealPQ matched,16,0.026225
+Reverse bottleneck,HealPQ matched,17,0.0866
+Reverse bottleneck,HealPQ matched,18,0.1552
+Reverse bottleneck,HealPQ matched,19,0.229575
+Reverse bottleneck,HealPQ matched,20,0.3045
+Reverse bottleneck,HealPQ matched,21,0.3761
+Reverse bottleneck,HealPQ matched,22,0.444025
+Reverse bottleneck,HealPQ matched,23,0.5055
+Reverse bottleneck,HealPQ matched,24,0.56485
+Reverse bottleneck,HealPQ matched,25,0.617775
+Reverse bottleneck,HealPQ matched,26,0.6682
+Reverse bottleneck,HealPQ matched,27,0.74985
+Reverse bottleneck,HealPQ matched,28,0.787425
+Reverse bottleneck,HealPQ matched,29,0.818175
+Reverse bottleneck,HealPQ matched,30,0.84685
+Reverse bottleneck,HealPQ matched,31,0.865675
+Reverse bottleneck,HealPQ matched,32,0.877
+Reverse bottleneck,HealPQ common,1,0.0
+Reverse bottleneck,HealPQ common,2,0.0
+Reverse bottleneck,HealPQ common,3,0.0
+Reverse bottleneck,HealPQ common,4,0.0
+Reverse bottleneck,HealPQ common,5,0.0
+Reverse bottleneck,HealPQ common,6,0.0
+Reverse bottleneck,HealPQ common,7,0.0
+Reverse bottleneck,HealPQ common,8,0.0
+Reverse bottleneck,HealPQ common,9,0.0
+Reverse bottleneck,HealPQ common,10,0.0
+Reverse bottleneck,HealPQ common,11,0.0
+Reverse bottleneck,HealPQ common,12,0.0001
+Reverse bottleneck,HealPQ common,13,0.00145
+Reverse bottleneck,HealPQ common,14,0.00525
+Reverse bottleneck,HealPQ common,15,0.012825
+Reverse bottleneck,HealPQ common,16,0.026225
+Reverse bottleneck,HealPQ common,17,0.0866
+Reverse bottleneck,HealPQ common,18,0.1552
+Reverse bottleneck,HealPQ common,19,0.229575
+Reverse bottleneck,HealPQ common,20,0.3045
+Reverse bottleneck,HealPQ common,21,0.3761
+Reverse bottleneck,HealPQ common,22,0.444025
+Reverse bottleneck,HealPQ common,23,0.5055
+Reverse bottleneck,HealPQ common,24,0.56485
+Reverse bottleneck,HealPQ common,25,0.617775
+Reverse bottleneck,HealPQ common,26,0.6682
+Reverse bottleneck,HealPQ common,27,0.74985
+Reverse bottleneck,HealPQ common,28,0.787425
+Reverse bottleneck,HealPQ common,29,0.818175
+Reverse bottleneck,HealPQ common,30,0.84685
+Reverse bottleneck,HealPQ common,31,0.865675
+Reverse bottleneck,HealPQ common,32,0.877
+Reverse bottleneck,HealPQ cap,1,0.0
+Reverse bottleneck,HealPQ cap,2,0.0
+Reverse bottleneck,HealPQ cap,3,0.0
+Reverse bottleneck,HealPQ cap,4,0.0
+Reverse bottleneck,HealPQ cap,5,0.0
+Reverse bottleneck,HealPQ cap,6,0.0
+Reverse bottleneck,HealPQ cap,7,0.0
+Reverse bottleneck,HealPQ cap,8,0.0
+Reverse bottleneck,HealPQ cap,9,0.0
+Reverse bottleneck,HealPQ cap,10,0.0
+Reverse bottleneck,HealPQ cap,11,0.023925
+Reverse bottleneck,HealPQ cap,12,0.0743
+Reverse bottleneck,HealPQ cap,13,0.138925
+Reverse bottleneck,HealPQ cap,14,0.210925
+Reverse bottleneck,HealPQ cap,15,0.28905
+Reverse bottleneck,HealPQ cap,16,0.3694
+Reverse bottleneck,HealPQ cap,17,0.444325
+Reverse bottleneck,HealPQ cap,18,0.5186
+Reverse bottleneck,HealPQ cap,19,0.5839
+Reverse bottleneck,HealPQ cap,20,0.6441
+Reverse bottleneck,HealPQ cap,21,0.697575
+Reverse bottleneck,HealPQ cap,22,0.74595
+Reverse bottleneck,HealPQ cap,23,0.789275
+Reverse bottleneck,HealPQ cap,24,0.8238
+Reverse bottleneck,HealPQ cap,25,0.8536
+Reverse bottleneck,HealPQ cap,26,0.8794
+Reverse bottleneck,HealPQ cap,27,0.899975
+Reverse bottleneck,HealPQ cap,28,0.918625
+Reverse bottleneck,HealPQ cap,29,0.933775
+Reverse bottleneck,HealPQ cap,30,0.9458
+Reverse bottleneck,HealPQ cap,31,0.956075
+Reverse bottleneck,HealPQ cap,32,0.964775
+Chatty,Wait,1,0.0
+Chatty,Wait,2,0.0
+Chatty,Wait,3,0.0
+Chatty,Wait,4,0.0
+Chatty,Wait,5,0.0
+Chatty,Wait,6,0.0
+Chatty,Wait,7,0.0
+Chatty,Wait,8,0.0
+Chatty,Wait,9,0.0
+Chatty,Wait,10,0.0
+Chatty,Wait,11,0.005425
+Chatty,Wait,12,0.023
+Chatty,Wait,13,0.0612
+Chatty,Wait,14,0.117
+Chatty,Wait,15,0.188875
+Chatty,Wait,16,0.273725
+Chatty,Wait,17,0.365725
+Chatty,Wait,18,0.455975
+Chatty,Wait,19,0.53805
+Chatty,Wait,20,0.6178
+Chatty,Wait,21,0.68835
+Chatty,Wait,22,0.74955
+Chatty,Wait,23,0.800575
+Chatty,Wait,24,0.843725
+Chatty,Wait,25,0.879325
+Chatty,Wait,26,0.90575
+Chatty,Wait,27,0.92925
+Chatty,Wait,28,0.946125
+Chatty,Wait,29,0.96
+Chatty,Wait,30,0.970625
+Chatty,Wait,31,0.97795
+Chatty,Wait,32,0.9841
+Chatty,Greedy,1,0.0
+Chatty,Greedy,2,0.0
+Chatty,Greedy,3,0.0
+Chatty,Greedy,4,0.0
+Chatty,Greedy,5,0.0
+Chatty,Greedy,6,0.0
+Chatty,Greedy,7,0.0
+Chatty,Greedy,8,0.0
+Chatty,Greedy,9,0.0
+Chatty,Greedy,10,0.0
+Chatty,Greedy,11,0.199725
+Chatty,Greedy,12,0.410475
+Chatty,Greedy,13,0.58395
+Chatty,Greedy,14,0.72
+Chatty,Greedy,15,0.81745
+Chatty,Greedy,16,0.882075
+Chatty,Greedy,17,0.9259
+Chatty,Greedy,18,0.95425
+Chatty,Greedy,19,0.9715
+Chatty,Greedy,20,0.9818
+Chatty,Greedy,21,0.98905
+Chatty,Greedy,22,0.992925
+Chatty,Greedy,23,0.995275
+Chatty,Greedy,24,0.996625
+Chatty,Greedy,25,0.997975
+Chatty,Greedy,26,0.998525
+Chatty,Greedy,27,0.999075
+Chatty,Greedy,28,0.999325
+Chatty,Greedy,29,0.99955
+Chatty,Greedy,30,0.999725
+Chatty,Greedy,31,0.999825
+Chatty,Greedy,32,0.999825
+Chatty,Guard tuned,1,0.0
+Chatty,Guard tuned,2,0.0
+Chatty,Guard tuned,3,0.0
+Chatty,Guard tuned,4,0.0
+Chatty,Guard tuned,5,0.0
+Chatty,Guard tuned,6,0.0
+Chatty,Guard tuned,7,0.0
+Chatty,Guard tuned,8,0.0
+Chatty,Guard tuned,9,0.0
+Chatty,Guard tuned,10,0.0
+Chatty,Guard tuned,11,0.16485
+Chatty,Guard tuned,12,0.34605
+Chatty,Guard tuned,13,0.495175
+Chatty,Guard tuned,14,0.631725
+Chatty,Guard tuned,15,0.730725
+Chatty,Guard tuned,16,0.8134
+Chatty,Guard tuned,17,0.870025
+Chatty,Guard tuned,18,0.914775
+Chatty,Guard tuned,19,0.9415
+Chatty,Guard tuned,20,0.961875
+Chatty,Guard tuned,21,0.9757
+Chatty,Guard tuned,22,0.984825
+Chatty,Guard tuned,23,0.990475
+Chatty,Guard tuned,24,0.99395
+Chatty,Guard tuned,25,0.996225
+Chatty,Guard tuned,26,0.997925
+Chatty,Guard tuned,27,0.998825
+Chatty,Guard tuned,28,0.999275
+Chatty,Guard tuned,29,0.999525
+Chatty,Guard tuned,30,0.999775
+Chatty,Guard tuned,31,0.99985
+Chatty,Guard tuned,32,0.999925
+Chatty,HealPQ matched,1,0.0
+Chatty,HealPQ matched,2,0.0
+Chatty,HealPQ matched,3,0.0
+Chatty,HealPQ matched,4,0.0
+Chatty,HealPQ matched,5,0.0
+Chatty,HealPQ matched,6,0.0
+Chatty,HealPQ matched,7,0.0
+Chatty,HealPQ matched,8,0.0
+Chatty,HealPQ matched,9,0.0
+Chatty,HealPQ matched,10,0.0
+Chatty,HealPQ matched,11,0.0904
+Chatty,HealPQ matched,12,0.2309
+Chatty,HealPQ matched,13,0.389475
+Chatty,HealPQ matched,14,0.54625
+Chatty,HealPQ matched,15,0.674875
+Chatty,HealPQ matched,16,0.787525
+Chatty,HealPQ matched,17,0.86675
+Chatty,HealPQ matched,18,0.91675
+Chatty,HealPQ matched,19,0.9479
+Chatty,HealPQ matched,20,0.968775
+Chatty,HealPQ matched,21,0.98165
+Chatty,HealPQ matched,22,0.9886
+Chatty,HealPQ matched,23,0.992675
+Chatty,HealPQ matched,24,0.99515
+Chatty,HealPQ matched,25,0.997275
+Chatty,HealPQ matched,26,0.998275
+Chatty,HealPQ matched,27,0.999075
+Chatty,HealPQ matched,28,0.9994
+Chatty,HealPQ matched,29,0.999725
+Chatty,HealPQ matched,30,0.9998
+Chatty,HealPQ matched,31,0.999825
+Chatty,HealPQ matched,32,0.9999
+Chatty,HealPQ common,1,0.0
+Chatty,HealPQ common,2,0.0
+Chatty,HealPQ common,3,0.0
+Chatty,HealPQ common,4,0.0
+Chatty,HealPQ common,5,0.0
+Chatty,HealPQ common,6,0.0
+Chatty,HealPQ common,7,0.0
+Chatty,HealPQ common,8,0.0
+Chatty,HealPQ common,9,0.0
+Chatty,HealPQ common,10,0.0
+Chatty,HealPQ common,11,0.16435
+Chatty,HealPQ common,12,0.337575
+Chatty,HealPQ common,13,0.492075
+Chatty,HealPQ common,14,0.6238
+Chatty,HealPQ common,15,0.72945
+Chatty,HealPQ common,16,0.80985
+Chatty,HealPQ common,17,0.8713
+Chatty,HealPQ common,18,0.917875
+Chatty,HealPQ common,19,0.948375
+Chatty,HealPQ common,20,0.9679
+Chatty,HealPQ common,21,0.9806
+Chatty,HealPQ common,22,0.9879
+Chatty,HealPQ common,23,0.992625
+Chatty,HealPQ common,24,0.995025
+Chatty,HealPQ common,25,0.99725
+Chatty,HealPQ common,26,0.998325
+Chatty,HealPQ common,27,0.99915
+Chatty,HealPQ common,28,0.999375
+Chatty,HealPQ common,29,0.9997
+Chatty,HealPQ common,30,0.999775
+Chatty,HealPQ common,31,0.99985
+Chatty,HealPQ common,32,0.999925
+Chatty,HealPQ cap,1,0.0
+Chatty,HealPQ cap,2,0.0
+Chatty,HealPQ cap,3,0.0
+Chatty,HealPQ cap,4,0.0
+Chatty,HealPQ cap,5,0.0
+Chatty,HealPQ cap,6,0.0
+Chatty,HealPQ cap,7,0.0
+Chatty,HealPQ cap,8,0.0
+Chatty,HealPQ cap,9,0.0
+Chatty,HealPQ cap,10,0.0
+Chatty,HealPQ cap,11,0.199175
+Chatty,HealPQ cap,12,0.408225
+Chatty,HealPQ cap,13,0.57805
+Chatty,HealPQ cap,14,0.71105
+Chatty,HealPQ cap,15,0.80405
+Chatty,HealPQ cap,16,0.868725
+Chatty,HealPQ cap,17,0.91265
+Chatty,HealPQ cap,18,0.943725
+Chatty,HealPQ cap,19,0.9627
+Chatty,HealPQ cap,20,0.974625
+Chatty,HealPQ cap,21,0.9839
+Chatty,HealPQ cap,22,0.989725
+Chatty,HealPQ cap,23,0.99335
+Chatty,HealPQ cap,24,0.99535
+Chatty,HealPQ cap,25,0.997325
+Chatty,HealPQ cap,26,0.99845
+Chatty,HealPQ cap,27,0.99905
+Chatty,HealPQ cap,28,0.999325
+Chatty,HealPQ cap,29,0.999675
+Chatty,HealPQ cap,30,0.99975
+Chatty,HealPQ cap,31,0.99985
+Chatty,HealPQ cap,32,0.9999
