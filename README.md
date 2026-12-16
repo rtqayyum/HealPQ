@@ -1,3 +1,7 @@
+> **Research archive (16 Dec 2026)** — [Compiled manuscript](manuscript/HealPQ_Final_Manuscript.pdf) · [Overleaf source](overleaf/main.tex) · [Research handoff](NEXT_STEPS.md) · [Open validation roadmap](../../issues/1) · [Provenance and submission gates](PROVENANCE_AND_SUBMISSION.md).
+>
+> The repository contains extracted, individually browsable code, numerical results, figures and manuscript sources. Do not describe this reconstructed study as an independently replicated or production-secure SPQR implementation.
+
 # HealPQ: reproducibility package (reconstructed study)
 
 This release accompanies the IEEE-style manuscript **HealPQ: Certified Deadline–Resource Trade-offs for Directional Post-Quantum Key Refresh over Intermittent Messaging Links**. It is a fresh, self-contained study, not the recovered original repository. All scenario distributions are synthetic. ML-KEM, HMAC, UDP loopback, and AES-GCM probes are actually executed. No Signal/SPQR or PQ3 runtime, physical radio, external trace, energy instrument, active-PCS prover, or independent external reviewer is represented.
