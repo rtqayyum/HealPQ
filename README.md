@@ -43,3 +43,6 @@ The first Numba compilation may take longer than subsequent runs. No external we
 ## Model boundary
 
 The policy class requires piggyback on eligible application carriers while the deadline is feasible and at most one data-plus-feedback exchange per slot. State and model parameters are known, feedback is atomic within a slot, and the shared ledger is assumed. Only the hard standalone cap is pathwise. Expected cost and optimality certificates are conditional on the modeled distribution. This is not a full active-adversary cryptographic security proof or a production-ready transport implementation. Do not deploy the harness to protect real messages.
+
+## 17 December research extension
+See [extensions/README.md](extensions/README.md) for exact rational certificates, selective-carrier Guard comparisons, and an ideal-authentication state checker. [New results](extensions/results/summary.csv). These are synthetic/model-based results, not production protocol or physical-network validation. Manuscript and Overleaf remain outside the current tree.
