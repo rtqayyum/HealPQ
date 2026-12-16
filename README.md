@@ -1,0 +1,43 @@
+# HealPQ: reproducibility package (reconstructed study)
+
+This release accompanies the IEEE-style manuscript **HealPQ: Certified Deadline–Resource Trade-offs for Directional Post-Quantum Key Refresh over Intermittent Messaging Links**. It is a fresh, self-contained study, not the recovered original repository. All scenario distributions are synthetic. ML-KEM, HMAC, UDP loopback, and AES-GCM probes are actually executed. No Signal/SPQR or PQ3 runtime, physical radio, external trace, energy instrument, active-PCS prover, or independent external reviewer is represented.
+
+## Reproduce
+
+Tested with Python 3.13, the versions in `requirements.txt`, and OpenSSL 3.5.5 with ML-KEM support. Create a virtual environment; install dependencies and confirm that `openssl list -kem-algorithms` includes ML-KEM-768. From this folder run:
+
+```sh
+python -m pip install -r requirements.txt
+export OPENBLAS_NUM_THREADS=1
+python run_study.py
+python validate.py
+python robust.py
+python crypto_replay.py
+python plots.py
+python audit_results.py
+```
+
+The first Numba compilation may take longer than subsequent runs. No external web services are needed after dependencies are installed. On Windows use equivalent environment commands; the implementation has only been tested in Linux. A fresh `results/` can be generated from scratch. The deterministic random schedule seeds are in the scripts and results. Cryptographic keys and nonces are intentionally nondeterministic; the replay outcome counts should match with identical event draws, but wall times and actual secret values will not. Secret values are not archived. Generated timing fields are process-level measurements, not pure primitive benchmarks.
+
+## Contents
+
+- `model.py` — case definitions, backward dynamic program, guard library, master LP, column generation, paired MC simulation.
+- `run_study.py` — exact nominal comparisons, expected-resource matched optima, 42-point frontier, hard cap/deadline/skew sweeps, 40,000 shared histories per nominal case, frozen-policy shifts, pooled-direction comparison.
+- `validate.py` — separately implemented forward evaluation, sparse occupation-measure LP, analytic boundary checks.
+- `robust.py` — max-min library mixture across nominal and three synthetic shifts. Preserves infeasible Chatty result at F=13 and repeats with F=15; no global robust guarantee.
+- `crypto_replay.py` — real OpenSSL ML-KEM-768, local UDP framing, injected data and ACK erasure, transcript confirmation, bidirectional AES-GCM probes, selected negative tests.
+- `plots.py` — ten vector plots; `figures/` contains the generated copies.
+- `audit_results.py` — archive-level consistency and claim checks.
+- `results/` — CSV/JSON/NPZ outcomes and selected policy arrays; `logs/` — observed execution logs.
+- `PROVENANCE_AND_SUBMISSION.md` — what changed, limitations, outstanding evidence and author checklist.
+- `SHA256SUMS.txt` — integrity manifest for all archived files except itself.
+
+### Data dictionary
+
+`success` is a probability in exact summary CSVs; it is binary in individual episode/replay outputs. `standalone` counts attempted standalone data frames; `frames` counts all attempted data frames; `censored_slots` counts slots until completion, or H on failure. NPZ `episodes_i.npz` keys use underscores for method names and arrays use columns [success, standalone, frames, censored_slots, progress]. `policy_i_*.npz` contains a tensor of shape (K,H+1,B+1,N+1,2), and normalized episode-mixture `weights`; 1 denotes transmit standalone if no eligible carrier and b>0. State index order is good=0, poor=1. Case indices follow `results/cases.json`.
+
+`matched.csv` is the primary comparison. Its `gain_pp` is a percentage-point difference, not a relative percent change. `gap` and `common_gap` are numerical duality gaps in probability units. `mc_lo_pp`, `mc_hi_pp` describe paired simulation uncertainty only. `dual_certificates.csv` records each pricing iteration. `robust.csv` marks infeasible library budgets with `feasible=0` and NaN metrics. `crypto_replay.csv` records actual UDP refresh payload bytes (excluding app probes and lower headers), conservative reserved bytes, ACK/data erasures, negative tests and application decryption. Loopback traces use modeled losses, not measured network losses. The `old_key` probe uses an independent random previous secret, not a recovered compromised ratchet state.
+
+## Model boundary
+
+The policy class requires piggyback on eligible application carriers while the deadline is feasible and at most one data-plus-feedback exchange per slot. State and model parameters are known, feedback is atomic within a slot, and the shared ledger is assumed. Only the hard standalone cap is pathwise. Expected cost and optimality certificates are conditional on the modeled distribution. This is not a full active-adversary cryptographic security proof or a production-ready transport implementation. Do not deploy the harness to protect real messages.
