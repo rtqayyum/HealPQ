@@ -1,0 +1,34 @@
+{
+  "case": "Long outages",
+  "phase_aware_guard_success": 0.7240911732665838,
+  "standalone": 6.000000000100003,
+  "frames": 10.447298952402853,
+  "caps_attempts": 6.000000000100003,
+  "caps_frames": 10.447298952402853,
+  "candidate_count": 19840,
+  "support": [
+    {
+      "rule": "slack(32,-1)+carrier(32,18)",
+      "weight": 0.022261037526840242,
+      "probability": 0.7239313178946464,
+      "attempts": 6.019063508782118,
+      "frames": 10.27802445603215
+    },
+    {
+      "rule": "slack(32,-1)+carrier(32,32)",
+      "weight": 0.9388694620339484,
+      "probability": 0.724850196995092,
+      "attempts": 6.012869125691091,
+      "frames": 10.452796299766797
+    },
+    {
+      "rule": "phase(32,-1;18,-1)+always",
+      "weight": 0.03886950043921134,
+      "probability": 0.7058489616299581,
+      "attempts": 5.6782360885139225,
+      "frames": 10.41145939618492
+    }
+  ],
+  "elapsed_seconds": 16.116076497999984,
+  "class": "finite phase-aware four-threshold Guard with nine carrier filters plus original selective Guard"
+}
