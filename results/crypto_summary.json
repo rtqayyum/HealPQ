@@ -1,0 +1,18 @@
+{
+  "trials": 384,
+  "completed": 339,
+  "equal_on_all_completed": true,
+  "negative_checks": 2304,
+  "negative_rejected": 2304,
+  "trace_agreement": 384,
+  "app_records": 678,
+  "old_key_rejected": 678,
+  "app_tamper_rejected": 678,
+  "duplicate_receipts": 296,
+  "data_erasures": 305,
+  "ack_erasures": 306,
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+  "seed": 2026121701,
+  "trials_per_case_method": 32,
+  "elapsed_seconds": 11.317155361175537
+}
