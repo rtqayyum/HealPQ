@@ -46,3 +46,11 @@ The policy class requires piggyback on eligible application carriers while the d
 
 ## 17 December research extension
 See [extensions/README.md](extensions/README.md) for exact rational certificates, selective-carrier Guard comparisons, and an ideal-authentication state checker. [New results](extensions/results/summary.csv). These are synthetic/model-based results, not production protocol or physical-network validation. Manuscript and Overleaf remain outside the current tree.
+
+## Reviewer follow-up: phase-aware and UDP-byte-matched comparison (17 December 2026)
+
+The strengthened baseline now includes separately tuned good-/poor-link thresholds before and after the first ML-KEM flight and nine optional-carrier filters. It considers 19,669–19,878 candidates per authored scenario; HealPQ and Guard have identical carrier-skip actions. The scripted erasure model implies **expected incremental UDP payload = 328 + 24q bytes per attempted data frame**, including expected HMAC ACK payload but excluding lower-layer headers, application messages and physical retransmissions. HealPQ is constrained to the Guard's realized expected attempts and UDP payload.
+
+The **modeled byte-matched gains** are **5.177 percentage points in Sparse (66.671% Guard versus 71.848% HealPQ)** and **3.410 points in Reverse bottleneck (87.352% versus 90.762%)**. The remaining four are between 0.0015 and 0.5134 pp. [Six-case results](extensions/results/review_summary.csv) · [Phase-aware Guard](extensions/phase_aware_guard.py) · [Byte-accounted optimizer](extensions/byte_matched.py) · [24 independent forward-flow checks](extensions/results/byte_validation.json) · [Reviewer response and research gates](extensions/REVIEW_RESPONSE.md).
+
+These are **synthetic-model calculations with numerical duality gaps**, not experimental improvements measured on independent traffic traces, deployed SPQR, PQ3, or hardware. The older frame-matched exact rational witnesses are separate. The journal manuscript, Overleaf source and graphical abstract are distributed **outside this repository**.
