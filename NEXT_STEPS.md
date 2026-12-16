@@ -1,15 +1,14 @@
 # HealPQ research handoff — 16 December 2026
 
 ## State of the archived release
-This repository contains the complete **reconstructed** HealPQ experiment and manuscript package from the 16 December 2026 project iteration. The historical original HealPQ repository and exact scripts were not recovered. Please do not present this release as an exact reproduction of the original study.
+This repository contains the complete **reconstructed** HealPQ experiment package from the 16 December 2026 project iteration. The historical original HealPQ repository and exact scripts were not recovered. Please do not present this release as an exact reproduction of the original study.
 
-The checked Git tree contains all 123 expected release files (including the README); all 122 non-README file Git blob hashes matched the local release manifest on upload. The code/results and Overleaf archives were extracted rather than committed as opaque ZIP files.
+The original upload was checked against its release manifest. The current branch intentionally excludes manuscript and Overleaf files.
 
 ## Where to start
 - `README.md`: dependencies, one-command-per-stage reproduction, data dictionary, modeling boundaries.
 - `PROVENANCE_AND_SUBMISSION.md`: precise completed evidence, negative results and unfinished publication gates.
-- `manuscript/HealPQ_Final_Manuscript.pdf`: compiled research manuscript.
-- `overleaf/main.tex` and `overleaf/references.bib`: editable LaTeX and bibliography, with vector figures under `overleaf/figures/`.
+- Manuscript and Overleaf are distributed separately, not tracked here.
 - `model.py`, `run_study.py`, `validate.py`, `robust.py`, `crypto_replay.py`, `plots.py`, `audit_results.py`: scripts.
 - `results/`, `logs/`, `figures/`: computed outputs, actual run logs and ten figures.
 

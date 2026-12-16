@@ -1,10 +1,8 @@
-> **Research archive (16 Dec 2026)** — [Compiled manuscript](manuscript/HealPQ_Final_Manuscript.pdf) · [Overleaf source](overleaf/main.tex) · [Research handoff](NEXT_STEPS.md) · [Open validation roadmap](../../issues/1) · [Provenance and submission gates](PROVENANCE_AND_SUBMISSION.md).
->
-> The repository contains extracted, individually browsable code, numerical results, figures and manuscript sources. Do not describe this reconstructed study as an independently replicated or production-secure SPQR implementation.
+# HealPQ: code and results (reconstructed study)
 
-# HealPQ: reproducibility package (reconstructed study)
+Manuscript and Overleaf sources are maintained separately and intentionally omitted from this repository. [Research handoff](NEXT_STEPS.md) · [Validation roadmap](../../issues/1).
 
-This release accompanies the IEEE-style manuscript **HealPQ: Certified Deadline–Resource Trade-offs for Directional Post-Quantum Key Refresh over Intermittent Messaging Links**. It is a fresh, self-contained study, not the recovered original repository. All scenario distributions are synthetic. ML-KEM, HMAC, UDP loopback, and AES-GCM probes are actually executed. No Signal/SPQR or PQ3 runtime, physical radio, external trace, energy instrument, active-PCS prover, or independent external reviewer is represented.
+This code and results release accompanies the separately distributed manuscript **HealPQ: Certified Deadline–Resource Trade-offs for Directional Post-Quantum Key Refresh over Intermittent Messaging Links**. It is a fresh, self-contained study, not the recovered original repository. All scenario distributions are synthetic. ML-KEM, HMAC, UDP loopback, and AES-GCM probes are actually executed. No Signal/SPQR or PQ3 runtime, physical radio, external trace, energy instrument, active-PCS prover, or independent external reviewer is represented.
 
 ## Reproduce
 
@@ -34,7 +32,7 @@ The first Numba compilation may take longer than subsequent runs. No external we
 - `audit_results.py` — archive-level consistency and claim checks.
 - `results/` — CSV/JSON/NPZ outcomes and selected policy arrays; `logs/` — observed execution logs.
 - `PROVENANCE_AND_SUBMISSION.md` — what changed, limitations, outstanding evidence and author checklist.
-- `SHA256SUMS.txt` — integrity manifest for all archived files except itself.
+- `SHA256SUMS.txt` — original code/results checksum manifest; mutable README and handoff are excluded.
 
 ### Data dictionary
 
