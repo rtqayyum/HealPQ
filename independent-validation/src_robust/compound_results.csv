@@ -1,0 +1,23 @@
+Case,Model,Completion_pct,Expected_attempts,Expected_UDP_bytes,No_send_pct,Within_expected_caps
+Sparse,Fewer carriers + Lower delivery,43.300004664,5.1033877673,2474.195045627,16.660056,True
+Sparse,Fewer carriers + Longer poor runs,45.316208435,4.5177409542,2196.671577535,22.342439,True
+Sparse,Lower delivery + Longer poor runs,39.363094745,4.8916499591,2520.728797028,13.680022,True
+Sparse,Fewer carriers + Lower delivery + Longer poor runs,30.197925888,4.0707082924,2014.146603955,22.342439,True
+Sparse,Fewer carriers + Noisy observation,58.125710052,5.3518659377,2579.168564953,17.341549,True
+Sparse,Lower delivery + Noisy observation,52.389268410,5.9014723830,2995.528584846,9.477612,True
+Sparse,Fewer carriers + Lower delivery + Noisy observation,40.530663865,4.9920030520,2425.202235842,17.341549,True
+Sparse,Longer poor runs + Noisy observation,53.219858102,5.2089110813,2650.559932387,14.015511,True
+Sparse,Fewer carriers + Longer poor runs + Noisy observation,43.275562921,4.5136482901,2185.481157023,22.813554,True
+Sparse,Lower delivery + Longer poor runs + Noisy observation,36.543222577,4.8200244993,2484.475471424,14.015511,True
+Sparse,Fewer carriers + Lower delivery + Longer poor runs + Noisy observation,27.619715960,3.9862378522,1974.671409464,22.813554,True
+Reverse,Fewer carriers + Lower delivery,48.204952666,5.4520120474,3795.406879057,0.110751,True
+Reverse,Fewer carriers + Longer poor runs,54.202309460,5.9687390907,3869.939532035,0.186223,True
+Reverse,Lower delivery + Longer poor runs,45.403271679,5.6864717401,4229.868190714,0.034042,True
+Reverse,Fewer carriers + Lower delivery + Longer poor runs,33.069979553,5.2368409807,3511.878113993,0.186223,True
+Reverse,Fewer carriers + Noisy observation,68.063434803,5.9092686845,4002.440726106,0.113200,True
+Reverse,Lower delivery + Noisy observation,61.778844853,5.8870651703,4490.742596994,0.014338,True
+Reverse,Fewer carriers + Lower delivery + Noisy observation,44.910230386,5.3504650209,3713.543176278,0.113200,True
+Reverse,Longer poor runs + Noisy observation,59.622960779,5.7652227792,4179.994631779,0.048258,True
+Reverse,Fewer carriers + Longer poor runs + Noisy observation,47.906299456,5.6383261781,3651.620642367,0.225945,True
+Reverse,Lower delivery + Longer poor runs + Noisy observation,40.477106401,5.3991655056,4011.997907104,0.048258,True
+Reverse,Fewer carriers + Lower delivery + Longer poor runs + Noisy observation,28.759666042,4.9152202012,3297.245204036,0.225945,True

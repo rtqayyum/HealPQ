@@ -1,3 +1,9 @@
+# Independent validation and equal-calibration experiments
+
+[Open the new study](independent-validation/README.md) for the two held-out 2025 comparisons, the scheduling code, reduced replay inputs, tests and summary results. The root-level study below is an earlier synthetic release. The manuscripts remain separate.
+
+---
+
 # HealPQ: code and results (reconstructed study)
 
 Manuscript and Overleaf sources are maintained separately and intentionally omitted from this repository. [Research handoff](NEXT_STEPS.md) · [Validation roadmap](../../issues/1).
