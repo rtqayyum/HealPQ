@@ -1,6 +1,5 @@
 numpy==2.3.5
 scipy==1.17.0
 pandas==2.2.3
+cryptography==50.0.0
 matplotlib==3.10.8
-numba==0.65.1
-cryptography==46.0.4

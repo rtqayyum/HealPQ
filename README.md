@@ -1,67 +1,52 @@
-# HealPQ: code and results (reconstructed study)
+# HealPQ
 
-Manuscript and Overleaf sources are maintained separately and intentionally omitted from this repository. [Research handoff](NEXT_STEPS.md) · [Validation roadmap](../../issues/1).
+**Resource-Constrained Robust Scheduling for Post-Quantum Key Refresh over Intermittent Messaging Links**
 
-This code and results release accompanies the separately distributed manuscript **HealPQ: Certified Deadline–Resource Trade-offs for Directional Post-Quantum Key Refresh over Intermittent Messaging Links**. It is a fresh, self-contained study, not the recovered original repository. All scenario distributions are synthetic. ML-KEM, HMAC, UDP loopback, and AES-GCM probes are actually executed. No Signal/SPQR or PQ3 runtime, physical radio, external trace, energy instrument, active-PCS prover, or independent external reviewer is represented.
+Tariq Qayyum, Abderrahmane Lakas, Bouziane Brik, Abdulmalik Alwarafy, and Mohamed Amine Ferrag.
+
+United Arab Emirates University, Al Ain, UAE (Qayyum, Lakas, Alwarafy, Ferrag); University of Sharjah, Sharjah, UAE (Brik). Corresponding author: Abderrahmane Lakas (alakas@uaeu.ac.ae).
+
+HealPQ schedules an acknowledged eleven-step ML-KEM-768 key refresh by choosing wait, attach or standalone transmission under deadline and communication resource constraints. The implementation includes nominal optimization, robust shared-policy refinement, quiet/active traffic calibration and cumulative spending control.
+
+## Repository layout
+
+- `source/`: scheduling, calibration, simulations, UDP implementation and plotting.
+- `src_robust/`: robust optimizer, exported policies, exact verifier and numerical reference results.
+- `data/`: ordered availability masks and separate wireless loss series.
+- `reference/`: archived numerical results for the chronological comparisons.
+- `tests/`: consistency and reproduction checks.
+- `validation/`: input extraction scripts and experiment design records.
+- `run_all.sh`: complete reproduction driver.
 
 ## Reproduce
 
-Tested with Python 3.13, the versions in `requirements.txt`, and OpenSSL 3.5.5 with ML-KEM support. Create a virtual environment; install dependencies and confirm that `openssl list -kem-algorithms` includes ML-KEM-768. From this folder run:
+Use 64-bit Linux, Python 3.12, a C++17 compiler and IPv4 loopback.
 
 ```sh
-python -m pip install -r requirements.txt
-export OPENBLAS_NUM_THREADS=1
-python run_study.py
-python validate.py
-python robust.py
-python crypto_replay.py
-python plots.py
-python audit_results.py
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+sha256sum --quiet -c MASKS.sha256
+bash run_all.sh
 ```
 
-The first Numba compilation may take longer than subsequent runs. No external web services are needed after dependencies are installed. On Windows use equivalent environment commands; the implementation has only been tested in Linux. A fresh `results/` can be generated from scratch. The deterministic random schedule seeds are in the scripts and results. Cryptographic keys and nonces are intentionally nondeterministic; the replay outcome counts should match with identical event draws, but wall times and actual secret values will not. Secret values are not archived. Generated timing fields are process-level measurements, not pure primitive benchmarks.
+The driver generates numerical outputs in `results/`, vector plots in `paper/figures/` and regenerated policies in `src_robust/regenerated/`. Do not run Python with assertions disabled. Solver and compiler differences can affect policy search; archived policy tables can be checked separately with `python3 src_robust/verify.py` and `python3 src_robust/verify.py --stress`.
 
-## Contents
+## Results
 
-- `model.py` — case definitions, backward dynamic program, guard library, master LP, column generation, paired MC simulation.
-- `run_study.py` — exact nominal comparisons, expected-resource matched optima, 42-point frontier, hard cap/deadline/skew sweeps, 40,000 shared histories per nominal case, frozen-policy shifts, pooled-direction comparison.
-- `validate.py` — separately implemented forward evaluation, sparse occupation-measure LP, analytic boundary checks.
-- `robust.py` — max-min library mixture across nominal and three synthetic shifts. Preserves infeasible Chatty result at F=13 and repeats with F=15; no global robust guarantee.
-- `crypto_replay.py` — real OpenSSL ML-KEM-768, local UDP framing, injected data and ACK erasure, transcript confirmation, bidirectional AES-GCM probes, selected negative tests.
-- `plots.py` — ten vector plots; `figures/` contains the generated copies.
-- `audit_results.py` — archive-level consistency and claim checks.
-- `results/` — CSV/JSON/NPZ outcomes and selected policy arrays; `logs/` — observed execution logs.
-- `PROVENANCE_AND_SUBMISSION.md` — what changed, limitations, outstanding evidence and author checklist.
-- `SHA256SUMS.txt` — original code/results checksum manifest; mutable README and handoff are excluded.
+| Final 420-window evaluation | Sparse (%) | Reverse (%) |
+|---|---:|---:|
+| Calibrated pricing | 46.341 | 26.408 |
+| Reserve | 46.333 | 26.408 |
+| Sequence | 44.400 | 24.463 |
+| Pricing + floor | 46.366 | 26.390 |
+| Marginal + floor | 46.917 | 27.003 |
+| HealPQ sequence + floor | 47.495 | 27.145 |
 
-### Data dictionary
+These values use common resource ceilings, not identical actual expenditure. The sparse improvement over calibrated pricing is 1.154 percentage points; the reverse comparison is inconclusive. Retrospective spending adjustment removes the advantage over the marginal baseline. The public traces supply message timing, while delivery is modeled. The 27,058 ML-KEM-768 UDP executions are local functional checks with scripted loss, not physical network measurements.
 
-`success` is a probability in exact summary CSVs; it is binary in individual episode/replay outputs. `standalone` counts attempted standalone data frames; `frames` counts all attempted data frames; `censored_slots` counts slots until completion, or H on failure. NPZ `episodes_i.npz` keys use underscores for method names and arrays use columns [success, standalone, frames, censored_slots, progress]. `policy_i_*.npz` contains a tensor of shape (K,H+1,B+1,N+1,2), and normalized episode-mixture `weights`; 1 denotes transmit standalone if no eligible carrier and b>0. State index order is good=0, poor=1. Case indices follow `results/cases.json`.
+For the main rows in `reference/floor_replay.csv`, select source All, width 2, prior 0 and rate 95. Probability values in CSVs are on a 0–1 scale. The `challenge_*.csv` files contain the preceding 627-window evaluation, retained as part of the same study; `floor_*.csv` contains the subsequent evaluation. Internal labels SafeSequence, SafeMarginal and SafePricing denote the group-floor objective, not cryptographic security guarantees.
 
-`matched.csv` is the historical frame-matched comparison. The consolidated manuscript's primary byte-matched comparison is `extensions/results/review_summary.csv`. Its `gain_pp` is a percentage-point difference, not a relative percent change. `gap` and `common_gap` are numerical duality gaps in probability units. `mc_lo_pp`, `mc_hi_pp` describe paired simulation uncertainty only. `dual_certificates.csv` records each pricing iteration. `robust.csv` marks infeasible library budgets with `feasible=0` and NaN metrics. `crypto_replay.csv` records actual UDP refresh payload bytes (excluding app probes and lower headers), conservative reserved bytes, ACK/data erasures, negative tests and application decryption. Loopback traces use modeled losses, not measured network losses. The `old_key` probe uses an independent random previous secret, not a recovered compromised ratchet state.
+## Data
 
-## Model boundary
-
-The original policy class requires piggyback on eligible application carriers while the deadline is feasible. The extended primary policy class permits carrier skipping. Both permit at most one data-plus-feedback exchange per slot. State and model parameters are known, feedback is atomic within a slot, and the shared ledger is assumed. Only the hard standalone cap is pathwise. Expected cost and optimality certificates are conditional on the modeled distribution. This is not a full active-adversary cryptographic security proof or a production-ready transport implementation. Do not deploy the harness to protect real messages.
-
-## 17 December research extension
-See [extensions/README.md](extensions/README.md) for exact rational certificates, selective-carrier Guard comparisons, and an ideal-authentication state checker. [New results](extensions/results/summary.csv). These are synthetic/model-based results, not production protocol or physical-network validation. Manuscript and Overleaf remain outside the current tree.
-
-## Reviewer follow-up: phase-aware and UDP-byte-matched comparison (17 December 2026)
-
-The strengthened baseline now includes separately tuned good-/poor-link thresholds before and after the first ML-KEM flight and nine optional-carrier filters. It considers 19,669–19,878 candidates per authored scenario; HealPQ and Guard have identical carrier-skip actions. The scripted erasure model implies **expected incremental UDP payload = 328 + 24q bytes per attempted data frame**, including expected HMAC ACK payload but excluding lower-layer headers, application messages and physical retransmissions. HealPQ is constrained to the Guard's realized expected attempts and UDP payload.
-
-The **modeled byte-matched gains** are **5.177 percentage points in Sparse (66.671% Guard versus 71.848% HealPQ)** and **3.410 points in Reverse bottleneck (87.352% versus 90.762%)**. The remaining four are between 0.0015 and 0.5134 pp. [Six-case results](extensions/results/review_summary.csv) · [Phase-aware Guard](extensions/phase_aware_guard.py) · [Byte-accounted optimizer](extensions/byte_matched.py) · [24 independent forward-flow checks](extensions/results/byte_validation.json) · [Reviewer response and research gates](extensions/REVIEW_RESPONSE.md).
-
-These are **synthetic-model calculations with numerical duality gaps**, not experimental improvements measured on independent traffic traces, deployed SPQR, PQ3, or hardware. The older frame-matched exact rational witnesses are separate. The journal manuscript, Overleaf source and graphical abstract are distributed **outside this repository**.
-
-## Consolidated manuscript evidence (17 December 2026)
-
-The single 14-page manuscript and Overleaf ZIP are distributed separately. They restore the results-rich manuscript at [2dcafd5](https://github.com/rtqayyum/HealPQ/commit/2dcafd56c8553294672443b74f50c73cd3e5ddac) and consolidate the original frame-matched study and extensions pinned at [24bb434](https://github.com/rtqayyum/HealPQ/commit/24bb4348a41f4cdc3f20d3932ac15e5e3e990373). No previous result is overwritten.
-
-- Primary comparison: [phase-aware byte-matched results](extensions/results/review_summary.csv).
-- Historical results: [frame-matched comparison](results/matched.csv), [42-point resource frontier](results/frontier.csv), [sensitivity sweeps](results/sweeps.csv), [direction ablation](results/pooled.csv), [model shifts](results/shift.csv), [robustness](results/robust.csv), and [loopback replays](results/crypto_replay.csv).
-- New numerical validation: [vectorized byte witness checker](extensions/consolidated_recheck.py) and [executed check output](extensions/results/consolidated_byte_recheck.json). Run `python extensions/consolidated_recheck.py` with NumPy installed. It independently reevaluates all six archived HealPQ mixture supports and final dual prices using a vectorized recurrence. The local execution on extracted archive inputs reproduced the four metrics with maximum absolute discrepancy 9.095e-13 in their respective units; the upper probability bound agreed within 2.221e-16. This does not rerun the Guard library or constitute external replication.
-- The two loopback suites contain 768 trials, 676 confirmations and 1,352 successfully decrypted application probes. The 12 rational frame certificates and the six numerical byte certificates are distinct evidence.
-
-The scope is conditional scheduling and functional transport validation. Independent traffic traces, full SPQR/PQ3 integration, physical radio/energy experiments and a compositional active-adversary security proof remain outstanding. Manuscript author metadata, disclosures and journal-specific formatting require final human review.
+The released masks encode 32 forward/reverse bit pairs per 16-character hexadecimal field, most significant bit first. Date and week codes preserve resampling groups without publishing original message text, participant names or absolute timestamps. Public sources: [Ubuntu IRC](https://irclogs.ubuntu.com/), [OpenDev](https://meetings.opendev.org/irclogs/), [Bitcoin Core](https://www.erisian.com.au/bitcoin-core-dev/) and [WHATWG](https://matrixlogs.bakkot.com/WHATWG/). See the data notes for extraction and loss-series details. Do not attempt to reidentify participants.

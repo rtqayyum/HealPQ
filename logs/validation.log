@@ -1,7 +1,0 @@
-Balanced occupation LP difference 5.493147170465562e-08 states 5566 actions 10802
-Sparse occupation LP difference 3.0640838755147115e-09 states 5566 actions 10802
-Asymmetric occupation LP difference 7.123031386946366e-09 states 5566 actions 10802
-Long outages occupation LP difference 5.445295880868173e-09 states 5566 actions 10802
-Reverse bottleneck occupation LP difference 3.730134612300873e-08 states 5566 actions 10802
-Chatty occupation LP difference 4.097527872559681e-08 states 5566 actions 10802
-Validation passed

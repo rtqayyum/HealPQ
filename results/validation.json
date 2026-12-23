@@ -1,7 +1,0 @@
-{
-  "forward_checks": 24,
-  "max_forward_abs_error": 9.592326932761353e-14,
-  "occupation_checks": 6,
-  "max_occupation_abs_error": 5.493147170465562e-08,
-  "boundary_checks": 4
-}
